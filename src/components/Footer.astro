@@ -1,0 +1,240 @@
+---
+import { site } from '../config';
+import { withBase } from '../lib/url';
+import Icon from './Icon.astro';
+
+const year = new Date().getFullYear();
+const links = site.nav.filter((item) => item.key !== 'home');
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="footer-logo" href={withBase('/')} aria-label={`${site.name} 首页`}>
+          <span class="footer-seal" aria-hidden="true">{site.seal}</span>
+          <span class="footer-logo__text">
+            <span class="footer-name">{site.name}</span>
+            <span class="footer-en">{site.englishName}</span>
+          </span>
+        </a>
+        <p class="footer-tagline">{site.tagline}</p>
+      </div>
+
+      <nav class="footer-col" aria-label="页脚导航">
+        <p class="footer-col__title">浏览</p>
+        <ul>
+          {
+            links.map((item) => (
+              <li>
+                <a href={withBase(item.href)}>{item.label}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <div class="footer-col footer-col--about">
+        <p class="footer-col__title">工作室</p>
+        <p class="footer-about-text">
+          一间个人的创作工作室，持续写作、做游戏，也记录那些还在成形中的想法。
+        </p>
+        <p class="footer-state"><span aria-hidden="true"></span>持续创作中 · 始于 {site.established}</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© {year} {site.name}</p>
+      <p class="footer-bottom__mid">文学 · 独立游戏 · 创意实验</p>
+      <a class="footer-top-link" href="#top">回到顶部 <Icon name="arrow-up-right" /></a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--dark);
+    color: var(--on-dark);
+    padding-block: clamp(56px, 7vw, 88px) 28px;
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 1.45fr 0.75fr 1fr;
+    gap: clamp(32px, 5vw, 80px);
+    padding-bottom: clamp(40px, 5vw, 64px);
+    border-bottom: 1px solid rgba(239, 230, 213, 0.16);
+  }
+
+  .footer-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .footer-seal {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 2px;
+    background: var(--cinnabar);
+    color: #fff6e8;
+    font-family: var(--font-serif);
+    font-size: 25px;
+    font-weight: 700;
+    line-height: 1;
+    transition: background-color 0.25s var(--ease);
+  }
+
+  .footer-logo:hover .footer-seal {
+    background: var(--cinnabar-bright);
+  }
+
+  .footer-logo__text {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .footer-name {
+    font-family: var(--font-serif);
+    font-size: 1.3rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.08em;
+  }
+
+  .footer-en {
+    color: var(--on-dark-muted);
+    font-size: 0.6rem;
+    line-height: 1;
+    letter-spacing: 0.26em;
+  }
+
+  .footer-tagline {
+    margin-top: 28px;
+    color: var(--on-dark);
+    font-family: var(--font-serif);
+    font-size: clamp(1.35rem, 1.1rem + 0.9vw, 1.9rem);
+    font-weight: 600;
+    line-height: 1.55;
+    letter-spacing: 0.04em;
+  }
+
+  .footer-col__title {
+    margin-bottom: 20px;
+    color: var(--on-dark-muted);
+    font-size: 0.68rem;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+  }
+
+  .footer-col ul {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .footer-col li a {
+    display: inline-block;
+    color: var(--on-dark);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    letter-spacing: 0.08em;
+    transition: color 0.2s var(--ease);
+  }
+
+  .footer-col li a:hover {
+    color: var(--cinnabar-light);
+  }
+
+  .footer-about-text {
+    max-width: 26em;
+    color: var(--on-dark-muted);
+    font-family: var(--font-serif);
+    font-size: 0.96rem;
+    line-height: 1.9;
+    letter-spacing: 0.03em;
+  }
+
+  .footer-state {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65em;
+    margin-top: 20px;
+    color: var(--on-dark-muted);
+    font-size: 0.74rem;
+    letter-spacing: 0.12em;
+  }
+
+  .footer-state span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--cinnabar-bright);
+  }
+
+  .footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 28px;
+    flex-wrap: wrap;
+    padding-top: 26px;
+    color: var(--on-dark-muted);
+    font-size: 0.76rem;
+    line-height: 1.5;
+    letter-spacing: 0.1em;
+  }
+
+  .footer-bottom__mid {
+    opacity: 0.85;
+  }
+
+  .footer-top-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    color: var(--on-dark);
+    letter-spacing: 0.12em;
+    transition: color 0.2s var(--ease);
+  }
+
+  .footer-top-link:hover {
+    color: var(--cinnabar-light);
+  }
+
+  .footer-top-link .icon {
+    width: 0.95em;
+    height: 0.95em;
+  }
+
+  @media (max-width: 860px) {
+    .footer-top {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .footer-brand {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .footer-top {
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
+
+    .footer-bottom {
+      justify-content: flex-start;
+    }
+
+    .footer-bottom__mid {
+      order: 3;
+      flex-basis: 100%;
+    }
+  }
+</style>

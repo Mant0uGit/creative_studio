@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="ngTitle ngDesc">
+  <title id="ngTitle">新作预留位 · 原创封面</title>
+  <desc id="ngDesc">浅米色设计纸上画着铅笔网格、一个留白的虚线框、几道草拟曲线与一枚朱红圆点，下方写着「新作预留位」。</desc>
+  <defs>
+    <pattern id="ngGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1c1a17" stroke-opacity=".07" stroke-width="1"/>
+    </pattern>
+    <pattern id="ngMajor" width="200" height="200" patternUnits="userSpaceOnUse">
+      <path d="M 200 0 L 0 0 0 200" fill="none" stroke="#1c1a17" stroke-opacity=".1" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="800" fill="#e8dfcf"/>
+  <rect width="1200" height="800" fill="url(#ngGrid)"/>
+  <rect width="1200" height="800" fill="url(#ngMajor)"/>
+
+  <!-- 裁切角标 -->
+  <g stroke="#1c1a17" stroke-opacity=".38" stroke-width="1.2" fill="none">
+    <path d="M 26 58 V 26 H 58 M 1142 26 H 1174 V 58 M 1174 742 V 774 H 1142 M 58 774 H 26 V 742"/>
+  </g>
+
+  <!-- 铅笔草拟线 -->
+  <g fill="none" stroke="#1c1a17" stroke-opacity=".42" stroke-width="1.4">
+    <path d="M 118 534 C 176 448 224 494 264 420 C 300 354 352 370 394 316"/>
+    <path d="M 138 556 C 196 484 246 518 290 450 C 330 388 380 400 424 348"/>
+    <path d="M 160 574 C 216 512 264 542 310 478 C 350 422 398 430 446 390"/>
+    <path d="M 150 530 L 172 554 M 260 420 L 284 448 M 392 318 L 418 346" stroke-opacity=".28" stroke-dasharray="2 6"/>
+  </g>
+  <circle cx="446" cy="452" r="14" fill="#a63a27"/>
+  <circle cx="446" cy="452" r="26" fill="none" stroke="#a63a27" stroke-opacity=".35" stroke-dasharray="3 5"/>
+  <path d="M 446 452 C 520 508 566 442 630 478" fill="none" stroke="#a63a27" stroke-width="1.4" stroke-dasharray="5 6" opacity=".8"/>
+
+  <!-- 预留的虚线框 -->
+  <g>
+    <rect x="520" y="130" width="552" height="368" rx="8" fill="#efe7d9" fill-opacity=".55" stroke="#1c1a17" stroke-opacity=".45" stroke-width="1.6" stroke-dasharray="9 11"/>
+    <path d="M 796 274 V 354 M 756 314 H 836" stroke="#1c1a17" stroke-opacity=".4" stroke-width="1.4"/>
+    <text x="796" y="404" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="13" letter-spacing="4" fill="#6b6153">NEXT PROJECT / RESERVED</text>
+    <text x="796" y="436" text-anchor="middle" font-family="'Noto Serif SC','Source Han Serif SC','Songti SC','STSong','SimSun',Georgia,serif" font-size="22" letter-spacing="6" fill="#1c1a17">留给下一部独立游戏</text>
+  </g>
+
+  <!-- 小棋盘草稿 -->
+  <g transform="translate(954 556)" fill="none" stroke="#1c1a17" stroke-opacity=".45">
+    <rect x="0" y="0" width="156" height="156" rx="3" stroke-width="1.4"/>
+    <path d="M 52 0 V 156 M 104 0 V 156 M 0 52 H 156 M 0 104 H 156" stroke-width="1"/>
+    <circle cx="52" cy="104" r="10" fill="#a63a27" stroke="none"/>
+    <circle cx="104" cy="52" r="10" fill="#e8dfcf" stroke="#1c1a17" stroke-width="1.6"/>
+    <circle cx="104" cy="104" r="10" fill="#1c1a17" stroke="none"/>
+  </g>
+
+  <!-- 眉题 -->
+  <text x="64" y="84" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="12" letter-spacing="3.4" fill="#5e5548">YANBIAN STUDIO / NEXT GAME</text>
+  <text x="1136" y="84" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="12" letter-spacing="2.4" fill="#8f2f20">预留 · 构思中</text>
+  <line x1="64" y1="104" x2="1136" y2="104" stroke="#1c1a17" stroke-opacity=".25"/>
+
+  <!-- 标题 -->
+  <text x="64" y="704" font-family="'Noto Serif SC','Source Han Serif SC','Songti SC','STSong','SimSun',Georgia,serif" font-size="112" font-weight="700" fill="#1c1a17">新作预留位</text>
+  <text x="68" y="748" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="17" letter-spacing="2.4" fill="#5e5548">留给下一部独立游戏的位置 · 尚未开始</text>
+
+  <!-- 印章 -->
+  <rect x="1076" y="678" width="56" height="56" rx="2" fill="#a63a27"/>
+  <text x="1104" y="718" text-anchor="middle" font-family="'Songti SC','STSong','SimSun',Georgia,serif" font-size="34" font-weight="700" fill="#e8dfcf">砚</text>
+</svg>

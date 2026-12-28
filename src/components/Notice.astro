@@ -1,0 +1,38 @@
+---
+interface Props {
+  label?: string;
+  text: string;
+}
+const { label = '创作状态', text } = Astro.props;
+---
+
+<aside class="notice" role="note" aria-label={label}>
+  <span class="notice__label">{label}</span>
+  <p class="notice__text">{text}</p>
+</aside>
+
+<style>
+  .notice {
+    display: grid;
+    gap: 6px;
+    margin-bottom: clamp(30px, 4vw, 44px);
+    padding: 18px 22px 19px;
+    background: var(--paper-deep);
+    border-left: 2px solid var(--cinnabar);
+  }
+
+  .notice__label {
+    color: var(--cinnabar-deep);
+    font-size: 0.68rem;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: 0.18em;
+  }
+
+  .notice__text {
+    color: var(--ink-soft);
+    font-size: 0.9rem;
+    line-height: 1.85;
+    letter-spacing: 0.01em;
+  }
+</style>

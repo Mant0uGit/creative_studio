@@ -1,0 +1,22 @@
+{
+  "name": "yanbian-studio",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "description": "砚边工作室 —— 一个关于文字、独立游戏与创意实验的个人创作工作室网站",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "astro": "^7.5.3"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^5.9.3"
+  }
+}

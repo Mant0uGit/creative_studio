@@ -1,0 +1,567 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../config';
+import { withBase } from '../lib/url';
+
+const toc = [
+  { href: '#position', no: '01', label: '工作室定位' },
+  { href: '#now', no: '02', label: '正在做的事' },
+  { href: '#way', no: '03', label: '创作方式' },
+];
+
+const works = [
+  {
+    no: '01',
+    title: '文字创作',
+    desc: '短篇、散文与互动叙事。《出鞘》正在写作中，另一个互动式武侠小说项目还在整理最初的设定。',
+    href: '/writings/',
+    linkLabel: '进入文字创作',
+  },
+  {
+    no: '02',
+    title: '独立游戏',
+    desc: '《三国策略推演》是一款以东汉末年为背景的历史策略推演游戏，目前处于持续开发阶段；下一部作品的位置也已经留好。',
+    href: '/games/',
+    linkLabel: '进入游戏作品',
+  },
+  {
+    no: '03',
+    title: '创作日志',
+    desc: '记录进展、卡住的地方和重新想清楚的过程。没完成的部分，也会如实写在里面。',
+    href: '/journal/',
+    linkLabel: '阅读创作日志',
+  },
+];
+
+const principles = [
+  {
+    no: '01',
+    title: '诚实',
+    desc: '构思中、创作中、开发中、已发布。状态如实标注，不用「即将上线」来吊胃口。',
+  },
+  {
+    no: '02',
+    title: '克制',
+    desc: '先想清楚为什么做，再决定做多少。不为了展示技术而增加复杂度，也不为了热闹而填满页面。',
+  },
+  {
+    no: '03',
+    title: '长久',
+    desc: '希望这些作品能被慢慢做完，也能被慢慢读完。慢一点，做久一点。',
+  },
+];
+---
+
+<BaseLayout
+  title="关于"
+  description="关于砚边工作室：一间个人的创作工作室，关注文学写作、历史策略游戏与互动叙事实验。"
+>
+  <header class="about-hero">
+    <div class="container">
+      <p class="eyebrow">ABOUT / 关于工作室</p>
+      <div class="about-hero__grid">
+        <h1>一间很小的工作室，<br /><em>想做很久的作品。</em></h1>
+        <div class="about-hero__aside">
+          <p>
+            {site.name}是一间个人的创作工作室。这里没有团队合影，也没有业务清单，只有一些想认真做完的作品。
+          </p>
+          <dl class="about-facts">
+            <div><dt>形态</dt><dd>个人工作室</dd></div>
+            <div><dt>方向</dt><dd>文学 · 独立游戏 · 创意实验</dd></div>
+            <div><dt>状态</dt><dd>持续创作中 · 始于 {site.established}</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="section about-main">
+    <div class="container about-main__grid">
+      <aside class="about-toc" aria-label="页面目录">
+        <p class="eyebrow eyebrow--plain">目录 / Contents</p>
+        <nav aria-label="关于页目录">
+          {
+            toc.map((item) => (
+              <a href={item.href}>
+                <span>{item.no}</span>
+                {item.label}
+              </a>
+            ))
+          }
+        </nav>
+        <div class="about-toc__seal" aria-hidden="true">{site.seal}</div>
+      </aside>
+
+      <div class="about-copy">
+        <section id="position" aria-labelledby="position-title">
+          <p class="about-copy__no">01</p>
+          <h2 id="position-title">为什么把写作与游戏放在一起</h2>
+          <p>
+            因为它们都在处理同一个问题：人在某种处境里，会怎么做选择。文字把选择写进人物的迟疑与行动里；游戏把选择写进规则、代价与后果里。
+          </p>
+          <p>
+            「砚边」是一个暂定的名字。砚是磨墨的地方，也是案头最安静的一角——提醒自己，把东西磨细，再拿出来。
+          </p>
+        </section>
+
+        <section id="now" aria-labelledby="now-title">
+          <p class="about-copy__no">02</p>
+          <h2 id="now-title">正在做的三件事</h2>
+
+          <ol class="about-works">
+            {
+              works.map((work) => (
+                <li class="about-work">
+                  <span class="about-work__no">{work.no}</span>
+                  <div class="about-work__body">
+                    <h3>{work.title}</h3>
+                    <p>{work.desc}</p>
+                    <a class="text-link about-work__link-inline" href={withBase(work.href)}>
+                      {work.linkLabel}
+                      <Icon name="arrow-right" />
+                    </a>
+                  </div>
+                  <a class="text-link about-work__link" href={withBase(work.href)} aria-label={work.linkLabel}>
+                    <span>查看</span>
+                    <Icon name="arrow-right" />
+                  </a>
+                </li>
+              ))
+            }
+          </ol>
+        </section>
+
+        <section id="way" aria-labelledby="way-title">
+          <p class="about-copy__no">03</p>
+          <h2 id="way-title">创作方式</h2>
+          <p>
+            如果一定要总结现在的做法，大概是下面这三条。它们不是口号，更像是给自己定的工作纪律。
+          </p>
+
+          <div class="about-principles">
+            {
+              principles.map((item) => (
+                <article class="about-principle">
+                  <span class="about-principle__no">{item.no}</span>
+                  <h3>{item.title}</h3>
+                  <p>{item.desc}</p>
+                </article>
+              ))
+            }
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <section class="about-contact" aria-labelledby="contact-title">
+    <div class="container about-contact__inner">
+      <div>
+        <p class="eyebrow about-contact__eyebrow">Contact / 联系</p>
+        <h2 id="contact-title">如果你想聊聊作品，<br />或者一起做点什么。</h2>
+      </div>
+
+      <div class="about-contact__side">
+        {
+          site.contact.email ? (
+            <a class="btn btn--light" href={`mailto:${site.contact.email}`}>
+              <Icon name="mail" />
+              {site.contact.email}
+            </a>
+          ) : (
+            <p class="about-contact__note">{site.contact.note}</p>
+          )
+        }
+
+        {
+          site.social.length > 0 && (
+            <ul class="about-contact__social" aria-label="站外链接">
+              {site.social.map((item) => (
+                <li>
+                  <a class="text-link text-link--on-dark" href={item.href} target="_blank" rel="noopener noreferrer">
+                    {item.label}
+                    <Icon name="arrow-up-right" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .about-hero {
+    padding-top: clamp(44px, 5.4vw, 72px);
+    padding-bottom: clamp(44px, 5.6vw, 76px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .about-hero__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    gap: 24px clamp(32px, 6vw, 72px);
+    align-items: end;
+    margin-top: clamp(22px, 3vw, 34px);
+  }
+
+  .about-hero h1 {
+    margin: 0;
+    color: var(--ink);
+    font-family: var(--font-serif);
+    font-size: clamp(2.2rem, 4.6vw, 4.15rem);
+    font-weight: 700;
+    line-height: 1.22;
+    letter-spacing: 0.02em;
+  }
+
+  .about-hero h1 em {
+    color: var(--cinnabar-deep);
+    font-style: normal;
+  }
+
+  .about-hero__aside > p {
+    color: var(--ink-soft);
+    font-family: var(--font-serif);
+    font-size: clamp(1rem, 0.95rem + 0.25vw, 1.12rem);
+    line-height: 1.95;
+    letter-spacing: 0.02em;
+    text-wrap: pretty;
+  }
+
+  .about-facts {
+    display: grid;
+    gap: 10px;
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+  }
+
+  .about-facts > div {
+    display: grid;
+    grid-template-columns: 52px minmax(0, 1fr);
+    gap: 14px;
+    align-items: baseline;
+  }
+
+  .about-facts dt {
+    color: var(--muted);
+    font-size: 0.72rem;
+    line-height: 1.6;
+    letter-spacing: 0.16em;
+  }
+
+  .about-facts dd {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 0.86rem;
+    line-height: 1.6;
+    letter-spacing: 0.06em;
+  }
+
+  /* 主体 */
+  .about-main {
+    padding-top: clamp(52px, 6.5vw, 92px);
+  }
+
+  .about-main__grid {
+    display: grid;
+    grid-template-columns: 180px minmax(0, 820px);
+    justify-content: space-between;
+    gap: clamp(28px, 6vw, 80px);
+    align-items: start;
+  }
+
+  .about-toc {
+    position: sticky;
+    top: 108px;
+  }
+
+  .about-toc nav {
+    display: flex;
+    flex-direction: column;
+    margin-top: 14px;
+    border-top: 1px solid var(--line);
+  }
+
+  .about-toc nav a {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.86rem;
+    line-height: 1.5;
+    letter-spacing: 0.06em;
+    transition: color 0.2s var(--ease);
+  }
+
+  .about-toc nav a span {
+    color: var(--cinnabar);
+    font-family: var(--font-serif);
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+
+  .about-toc nav a:hover {
+    color: var(--ink);
+  }
+
+  .about-toc__seal {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    margin-top: 32px;
+    border: 1px solid var(--line-strong);
+    border-radius: 2px;
+    color: var(--cinnabar);
+    font-family: var(--font-serif);
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .about-copy__no {
+    color: var(--cinnabar);
+    font-family: var(--font-serif);
+    font-size: 0.82rem;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: 0.12em;
+  }
+
+  .about-copy h2 {
+    margin-top: 8px;
+    color: var(--ink);
+    font-family: var(--font-serif);
+    font-size: clamp(1.75rem, 1.35rem + 1.5vw, 2.5rem);
+    font-weight: 700;
+    line-height: 1.32;
+    letter-spacing: 0.03em;
+  }
+
+  .about-copy section > p:not(.about-copy__no) {
+    max-width: 36em;
+    margin-top: 18px;
+    color: var(--ink-soft);
+    font-family: var(--font-serif);
+    font-size: clamp(1rem, 0.95rem + 0.22vw, 1.1rem);
+    line-height: 2;
+    letter-spacing: 0.02em;
+    text-wrap: pretty;
+  }
+
+  .about-copy section + section {
+    margin-top: clamp(46px, 5.5vw, 72px);
+    padding-top: clamp(32px, 4vw, 48px);
+    border-top: 1px solid var(--line);
+  }
+
+  /* 正在做的事 */
+  .about-works {
+    margin-top: 26px;
+    border-top: 1px solid var(--line-strong);
+  }
+
+  .about-work {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr) auto;
+    gap: 16px;
+    align-items: start;
+    padding: 22px 0 24px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .about-work__no {
+    padding-top: 4px;
+    color: var(--cinnabar);
+    font-family: var(--font-serif);
+    font-size: 0.86rem;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+
+  .about-work h3 {
+    margin: 0;
+    color: var(--ink);
+    font-family: var(--font-serif);
+    font-size: 1.28rem;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: 0.03em;
+  }
+
+  .about-work p {
+    max-width: 36em;
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 0.92rem;
+    line-height: 1.9;
+    letter-spacing: 0.01em;
+  }
+
+  .about-work__link {
+    align-self: center;
+  }
+
+  .about-work__link-inline {
+    display: none;
+  }
+
+  /* 创作方式 */
+  .about-principles {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(18px, 2.6vw, 32px);
+    margin-top: 30px;
+  }
+
+  .about-principle {
+    padding-top: 16px;
+    border-top: 2px solid var(--ink);
+  }
+
+  .about-principle__no {
+    color: var(--cinnabar);
+    font-family: var(--font-serif);
+    font-size: 0.8rem;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: 0.12em;
+  }
+
+  .about-principle h3 {
+    margin-top: 8px;
+    color: var(--ink);
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: 0.04em;
+  }
+
+  .about-principle p {
+    margin-top: 10px;
+    color: var(--muted);
+    font-size: 0.88rem;
+    line-height: 1.9;
+  }
+
+  /* 联系 */
+  .about-contact {
+    padding-block: clamp(48px, 6vw, 76px);
+    background: var(--dark);
+    color: var(--on-dark);
+  }
+
+  .about-contact__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 28px clamp(32px, 6vw, 88px);
+    align-items: center;
+  }
+
+  .about-contact__eyebrow {
+    color: var(--cinnabar-light);
+  }
+
+  .about-contact h2 {
+    margin-top: 16px;
+    color: var(--on-dark);
+    font-family: var(--font-serif);
+    font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.7rem);
+    font-weight: 700;
+    line-height: 1.42;
+    letter-spacing: 0.03em;
+  }
+
+  .about-contact__side {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+    padding-left: clamp(0px, 2.5vw, 32px);
+    border-left: 1px solid rgba(239, 230, 213, 0.18);
+  }
+
+  .about-contact__note {
+    padding: 18px 22px;
+    border: 1px solid rgba(239, 230, 213, 0.24);
+    color: var(--on-dark-muted);
+    font-size: 0.9rem;
+    line-height: 1.9;
+    letter-spacing: 0.02em;
+  }
+
+  .about-contact__social {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+  }
+
+  @media (max-width: 960px) {
+    .about-hero__grid {
+      grid-template-columns: 1fr;
+      align-items: start;
+    }
+
+    .about-hero h1 {
+      font-size: clamp(2.35rem, 7vw, 4.15rem);
+    }
+
+    .about-main__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .about-toc {
+      position: static;
+      display: none;
+    }
+  }
+
+  @media (max-width: 860px) {
+    .about-contact__inner {
+      grid-template-columns: 1fr;
+    }
+
+    .about-contact__side {
+      padding-left: 0;
+      border-left: 0;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .about-principles {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    .about-work {
+      grid-template-columns: 32px minmax(0, 1fr);
+    }
+
+    .about-work__link {
+      display: none;
+    }
+
+    .about-work__link-inline {
+      display: inline-flex;
+      margin-top: 12px;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .about-hero h1 {
+      font-size: clamp(2.1rem, 9.2vw, 3.2rem);
+    }
+
+    .about-copy h2 {
+      font-size: 1.5rem;
+    }
+  }
+</style>

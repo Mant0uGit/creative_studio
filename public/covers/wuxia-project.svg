@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-labelledby="wxTitle wxDesc">
+  <title id="wxTitle">武侠小说项目（暂名）· 原创封面</title>
+  <desc id="wxDesc">米色纸面上的江湖路线图：人物、武学、江湖与故事几个节点由曲线路径相连，远处是墨色山峦与朱红太阳。</desc>
+  <defs>
+    <pattern id="wxGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1c1a17" stroke-opacity=".055" stroke-width="1"/>
+    </pattern>
+    <marker id="wxArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10" fill="none" stroke="#1c1a17" stroke-width="1.6"/>
+    </marker>
+  </defs>
+
+  <rect width="800" height="1000" fill="#e9e0d0"/>
+  <rect x="32" y="32" width="736" height="936" fill="none" stroke="#1c1a17" stroke-opacity=".3"/>
+  <rect x="32" y="32" width="736" height="936" fill="url(#wxGrid)"/>
+
+  <!-- 上部远山与朱红圆日 -->
+  <circle cx="626" cy="206" r="82" fill="#a63a27"/>
+  <circle cx="626" cy="206" r="64" fill="none" stroke="#e9e0d0" stroke-opacity=".32"/>
+  <path d="M 250 330 C 322 280 372 300 426 252 C 486 198 540 232 600 190 C 660 148 718 190 768 214 L 768 372 L 250 372 Z" fill="#1c1a17"/>
+  <path d="M 250 332 C 330 300 390 318 452 282 C 520 244 580 272 650 238 C 700 214 740 228 768 244 L 768 372 L 250 372 Z" fill="#2e2922"/>
+  <g fill="none" stroke="#e9e0d0" stroke-opacity=".2" stroke-width="1.2">
+    <path d="M 290 322 C 352 298 402 310 456 278 C 520 240 578 264 646 232 C 694 210 734 224 764 238"/>
+    <path d="M 330 344 C 390 326 438 334 492 304 C 548 274 606 292 668 264"/>
+  </g>
+
+  <!-- 纸面等高线 -->
+  <g fill="none" stroke="#1c1a17" stroke-opacity=".09" stroke-width="1.2">
+    <path d="M 60 520 C 120 480 190 494 248 458 C 312 418 390 436 450 404"/>
+    <path d="M 60 546 C 128 508 200 520 262 484 C 328 446 402 462 470 430"/>
+    <path d="M 56 786 C 132 746 220 760 302 728 C 380 698 458 712 544 680 C 618 652 692 664 752 640"/>
+  </g>
+
+  <!-- 眉题 -->
+  <text x="64" y="84" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="12" letter-spacing="3.2" fill="#4f473c">INTERACTIVE FICTION / PROJECT 02</text>
+  <text x="736" y="84" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="13" letter-spacing="2.4" fill="#8f2f20">构思中 · IN CONCEPTION</text>
+  <line x1="64" y1="106" x2="736" y2="106" stroke="#1c1a17" stroke-opacity=".28"/>
+
+  <!-- 江湖路线图 -->
+  <g>
+    <!-- 路径 -->
+    <g fill="none" stroke="#1c1a17" stroke-width="1.8" marker-end="url(#wxArrow)">
+      <path d="M 158 742 C 194 706 232 690 276 658"/>
+      <path d="M 276 658 C 324 630 370 672 418 688"/>
+      <path d="M 276 658 C 316 600 340 548 384 512"/>
+      <path d="M 418 688 C 474 664 506 622 536 584"/>
+      <path d="M 384 512 C 444 470 528 388 592 404"/>
+      <path d="M 536 584 C 598 570 636 522 642 452"/>
+    </g>
+    <g fill="none" stroke="#a63a27" stroke-width="1.4" stroke-dasharray="4 7" opacity=".85">
+      <path d="M 384 512 C 330 478 268 520 218 560"/>
+      <path d="M 592 404 C 642 420 690 470 706 536"/>
+      <path d="M 418 688 C 462 730 538 738 598 712"/>
+    </g>
+
+    <!-- 节点 -->
+    <g>
+      <circle cx="158" cy="742" r="8" fill="#e9e0d0" stroke="#1c1a17" stroke-width="1.8"/>
+      <text x="140" y="774" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="13" letter-spacing="2" fill="#5e5548">起笔</text>
+
+      <circle cx="276" cy="658" r="12" fill="#e9e0d0" stroke="#1c1a17" stroke-width="2"/>
+      <circle cx="276" cy="658" r="4" fill="#1c1a17"/>
+      <text x="244" y="638" font-family="'Noto Serif SC','Source Han Serif SC','Songti SC','STSong','SimSun',Georgia,serif" font-size="22" font-weight="700" fill="#1c1a17">人物</text>
+
+      <circle cx="418" cy="688" r="13" fill="#a63a27"/>
+      <circle cx="418" cy="688" r="21" fill="none" stroke="#a63a27" stroke-opacity=".45"/>
+      <text x="442" y="722" font-family="'Noto Serif SC','Source Han Serif SC','Songti SC','STSong','SimSun',Georgia,serif" font-size="22" font-weight="700" fill="#1c1a17">抉择</text>
+
+      <circle cx="384" cy="512" r="11" fill="#e9e0d0" stroke="#1c1a17" stroke-width="2"/>
+      <text x="300" y="494" font-family="'Noto Serif SC','Source Han Serif SC','Songti SC','STSong','SimSun',Georgia,serif" font-size="22" font-weight="700" fill="#1c1a17">武学</text>
+
+      <circle cx="536" cy="584" r="11" fill="#1c1a17"/>
+      <text x="554" y="618" font-family="'Noto Serif SC','Source Han Serif SC','Songti SC','STSong','SimSun',Georgia,serif" font-size="22" font-weight="700" fill="#1c1a17">江湖</text>
+
+      <circle cx="642" cy="404" r="15" fill="#a63a27"/>
+      <circle cx="642" cy="404" r="25" fill="none" stroke="#a63a27" stroke-opacity=".4"/>
+      <circle cx="642" cy="404" r="34" fill="none" stroke="#a63a27" stroke-opacity=".18"/>
+      <text x="662" y="386" font-family="'Noto Serif SC','Source Han Serif SC','Songti SC','STSong','SimSun',Georgia,serif" font-size="22" font-weight="700" fill="#1c1a17">故事</text>
+    </g>
+
+    <!-- 注记 -->
+    <text x="556" y="700" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="12" letter-spacing="1.8" fill="#7a6e5e">每一个选择，都会留下回声</text>
+    <line x1="418" y1="640" x2="418" y2="662" stroke="#1c1a17" stroke-opacity=".5"/>
+  </g>
+
+  <!-- 标题区 -->
+  <text x="64" y="884" font-family="'Noto Serif SC','Source Han Serif SC','Songti SC','STSong','SimSun',Georgia,serif" font-size="90" font-weight="700" fill="#1c1a17">武侠小说项目<tspan font-size="25" font-weight="400" fill="#6b6153">（暂名）</tspan></text>
+  <text x="68" y="930" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="15" letter-spacing="2.2" fill="#5e5548">互动式武侠小说 · 构思中</text>
+
+  <!-- 印章 -->
+  <rect x="694" y="862" width="48" height="48" rx="2" fill="#a63a27"/>
+  <text x="718" y="893" text-anchor="middle" font-family="'Songti SC','STSong','SimSun',Georgia,serif" font-size="24" font-weight="700" fill="#e9e0d0">砚</text>
+</svg>

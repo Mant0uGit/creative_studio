@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-labelledby="cxTitle cxDesc">
+  <title id="cxTitle">出鞘 · 原创封面</title>
+  <desc id="cxDesc">墨色背景，朱红圆日前一柄长剑斜斜出鞘，右侧为宋体大字「出鞘」。</desc>
+  <defs>
+    <pattern id="cxDots" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#efe6d5" opacity=".12"/>
+    </pattern>
+    <filter id="cxShadow" x="-60%" y="-60%" width="220%" height="220%">
+      <feDropShadow dx="10" dy="14" stdDeviation="8" flood-color="#000000" flood-opacity=".45"/>
+    </filter>
+    <radialGradient id="cxSun" cx="38%" cy="32%" r="80%">
+      <stop offset="0%" stop-color="#c45136"/>
+      <stop offset="100%" stop-color="#9d3524"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="800" height="1000" fill="#151412"/>
+  <rect x="32" y="32" width="736" height="936" fill="none" stroke="#efe6d5" stroke-opacity=".22"/>
+  <rect x="420" y="700" width="348" height="268" fill="url(#cxDots)"/>
+
+  <!-- 圆日 -->
+  <circle cx="330" cy="336" r="212" fill="url(#cxSun)"/>
+  <circle cx="330" cy="336" r="188" fill="none" stroke="#efe6d5" stroke-opacity=".16"/>
+  <circle cx="330" cy="336" r="236" fill="none" stroke="#efe6d5" stroke-opacity=".1" stroke-dasharray="2 9"/>
+
+  <!-- 远山与墨色层次 -->
+  <path d="M 32 826 C 122 780 194 808 262 764 C 334 718 392 748 456 700 C 524 650 602 696 700 730 C 726 738 750 748 768 760 L 768 968 L 32 968 Z" fill="#1e1b17"/>
+  <path d="M 32 880 C 130 838 216 862 296 826 C 378 790 446 812 526 784 C 610 754 684 790 768 810 L 768 968 L 32 968 Z" fill="#27221c"/>
+  <g fill="none" stroke="#efe6d5" stroke-opacity=".12" stroke-width="1.2">
+    <path d="M 60 864 C 142 828 216 850 300 812 C 382 774 450 800 530 770 C 612 740 690 772 744 788"/>
+    <path d="M 60 892 C 152 858 234 876 322 840 C 400 808 472 828 552 802 C 630 776 700 798 748 816"/>
+    <path d="M 60 920 C 160 894 250 902 340 872 C 422 844 496 860 580 836 C 652 816 710 830 748 846"/>
+  </g>
+
+  <!-- 眉题 -->
+  <text x="64" y="84" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="12" letter-spacing="3.4" fill="#cbbda6">YANBIAN STUDIO / LITERARY SERIES</text>
+  <text x="736" y="84" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="12" letter-spacing="3" fill="#cbbda6">NO. 01 — 2026</text>
+  <line x1="64" y1="106" x2="736" y2="106" stroke="#efe6d5" stroke-opacity=".22"/>
+
+  <!-- 出鞘的长剑 -->
+  <g transform="translate(300 580) rotate(27)" filter="url(#cxShadow)">
+    <polygon points="-16,32 16,32 16,-320 0,-404 -16,-320" fill="#efe6d5"/>
+    <line x1="0" y1="-372" x2="0" y2="32" stroke="#b5a78d" stroke-width="1.5"/>
+    <path d="M -6 24 L -6 -312" stroke="#ffffff" stroke-opacity=".5" stroke-width="1.2"/>
+    <rect x="-58" y="18" width="116" height="15" rx="2" fill="#b28b52"/>
+    <rect x="-60" y="32" width="120" height="5" rx="2" fill="#8d6b3c"/>
+    <rect x="-19" y="37" width="38" height="322" rx="4" fill="#100f0d" stroke="#b28b52" stroke-width="1.6"/>
+    <rect x="-19" y="60" width="38" height="10" fill="#b28b52" opacity=".9"/>
+    <rect x="-19" y="340" width="38" height="12" fill="#b28b52" opacity=".9"/>
+    <path d="M -19 360 H 19 L 0 388 Z" fill="#100f0d" stroke="#b28b52" stroke-width="1.6"/>
+    <!-- 剑穗 -->
+    <path d="M 60 28 C 110 54 100 110 136 132 M 60 28 C 108 44 122 82 156 92" fill="none" stroke="#b28b52" stroke-width="1.4" opacity=".65"/>
+  </g>
+
+  <!-- 书名 -->
+  <g font-family="'Noto Serif SC','Source Han Serif SC','Songti SC','STSong','SimSun',Georgia,serif" font-weight="700" fill="#efe6d5" text-anchor="middle">
+    <text x="648" y="528" font-size="176">出</text>
+    <text x="648" y="722" font-size="176">鞘</text>
+  </g>
+  <line x1="574" y1="772" x2="722" y2="772" stroke="#b28b52" stroke-width="1.5"/>
+  <text x="648" y="806" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="13" letter-spacing="4" fill="#cbbda6">CHUXIAO</text>
+
+  <!-- 底部信息 -->
+  <text x="64" y="928" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="15" letter-spacing="2.4" fill="#d9cebb">短篇 · 武侠 · 创作中</text>
+  <text x="736" y="928" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="12" letter-spacing="2.4" fill="#9f9482">原创封面 / ORIGINAL COVER</text>
+
+  <!-- 印章 -->
+  <g>
+    <rect x="640" y="868" width="42" height="42" rx="2" fill="#a63a27"/>
+    <text x="661" y="897" text-anchor="middle" font-family="'Songti SC','STSong','SimSun',Georgia,serif" font-size="24" font-weight="700" fill="#efe6d5">砚</text>
+  </g>
+</svg>

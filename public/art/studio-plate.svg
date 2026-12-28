@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 1040" role="img" aria-labelledby="plateTitle plateDesc">
+  <title id="plateTitle">纸页与沙盘</title>
+  <desc id="plateDesc">深墨色底上，一页写着手稿的纸与一柄出鞘的长剑交叠，纸页下缘化成墨色山峦与沙盘网格，右侧是朱红圆日和竖排文字。</desc>
+  <defs>
+    <pattern id="heroDots" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#e9dfcc" opacity=".17"/>
+    </pattern>
+    <pattern id="boardGrid" width="38" height="38" patternUnits="userSpaceOnUse">
+      <path d="M 38 0 L 0 0 0 38" fill="none" stroke="#ebe1cf" stroke-width="1" stroke-opacity=".2"/>
+    </pattern>
+    <clipPath id="sheetClip">
+      <rect x="92" y="150" width="470" height="760"/>
+    </clipPath>
+    <filter id="swordShadow" x="-60%" y="-60%" width="220%" height="220%">
+      <feDropShadow dx="9" dy="13" stdDeviation="7" flood-color="#000000" flood-opacity=".38"/>
+    </filter>
+  </defs>
+
+  <rect width="840" height="1040" fill="#1b1916"/>
+  <rect x="30" y="30" width="780" height="980" fill="none" stroke="#e9dfcc" stroke-opacity=".2"/>
+  <rect x="468" y="470" width="344" height="478" fill="url(#heroDots)"/>
+
+  <!-- 右侧山地等高线 -->
+  <g fill="none" stroke="#b28b52" stroke-opacity=".3" stroke-width="1.2">
+    <path d="M 520 604 C 590 548 684 552 772 600"/>
+    <path d="M 498 642 C 584 572 704 574 788 636"/>
+    <path d="M 478 678 C 576 604 720 604 792 672"/>
+    <path d="M 792 522 C 758 540 744 566 730 594"/>
+  </g>
+
+  <!-- 朱红圆日 -->
+  <circle cx="604" cy="288" r="152" fill="#b4462e"/>
+  <circle cx="604" cy="288" r="130" fill="none" stroke="#efe5d4" stroke-opacity=".18"/>
+
+  <!-- 顶部眉题 -->
+  <text x="64" y="86" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="12" letter-spacing="3.4" fill="#cbbda6">YANBIAN STUDIO</text>
+  <text x="776" y="86" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="12" letter-spacing="3" fill="#cbbda6">PLATE 01 — 2026</text>
+  <line x1="64" y1="106" x2="776" y2="106" stroke="#e9dfcc" stroke-opacity=".24"/>
+
+  <!-- 手稿纸页 -->
+  <g transform="rotate(-3 327 530)">
+    <rect x="102" y="164" width="470" height="760" fill="#000000" opacity=".35"/>
+    <rect x="92" y="150" width="470" height="760" fill="#ebe1cf"/>
+
+    <!-- 纸页上的横线 -->
+    <g stroke="#1b1916" stroke-opacity=".11" stroke-width="1">
+      <line x1="170" y1="246" x2="530" y2="246"/><line x1="170" y1="276" x2="530" y2="276"/>
+      <line x1="170" y1="306" x2="530" y2="306"/><line x1="170" y1="336" x2="530" y2="336"/>
+      <line x1="170" y1="366" x2="530" y2="366"/><line x1="170" y1="396" x2="530" y2="396"/>
+      <line x1="170" y1="426" x2="530" y2="426"/><line x1="170" y1="456" x2="530" y2="456"/>
+      <line x1="170" y1="486" x2="530" y2="486"/><line x1="170" y1="516" x2="530" y2="516"/>
+      <line x1="170" y1="546" x2="530" y2="546"/><line x1="170" y1="576" x2="530" y2="576"/>
+      <line x1="170" y1="606" x2="530" y2="606"/><line x1="170" y1="636" x2="530" y2="636"/>
+      <line x1="170" y1="666" x2="530" y2="666"/><line x1="170" y1="696" x2="530" y2="696"/>
+      <line x1="170" y1="726" x2="530" y2="726"/><line x1="170" y1="756" x2="530" y2="756"/>
+      <line x1="170" y1="786" x2="530" y2="786"/><line x1="170" y1="816" x2="530" y2="816"/>
+    </g>
+    <line x1="150" y1="170" x2="150" y2="892" stroke="#b4462e" stroke-opacity=".45"/>
+    <text x="170" y="194" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="12" letter-spacing="2.4" fill="#7a6f60">砚边手稿 · 第一辑</text>
+
+    <!-- 手稿正文 -->
+    <text x="176" y="294" font-family="'Noto Serif SC','Source Han Serif SC','Songti SC','STSong','SimSun',Georgia,serif" font-size="31" font-weight="600" fill="#1b1916">在有限的规则里，</text>
+    <text x="176" y="340" font-family="'Noto Serif SC','Source Han Serif SC','Songti SC','STSong','SimSun',Georgia,serif" font-size="31" font-weight="600" fill="#1b1916">推演人的选择。</text>
+    <line x1="176" y1="366" x2="360" y2="366" stroke="#b4462e" stroke-width="2"/>
+
+    <!-- 纸页下缘化为山峦与棋盘 -->
+    <g clip-path="url(#sheetClip)">
+      <rect x="92" y="744" width="470" height="166" fill="url(#boardGrid)" opacity=".55"/>
+      <path d="M 92 840 C 146 782 196 804 246 760 C 292 720 330 742 372 706 C 424 664 474 720 562 764 L 562 910 L 92 910 Z" fill="#2c2822"/>
+      <path d="M 92 872 C 162 820 220 846 278 806 C 336 766 388 792 444 756 C 484 730 520 748 562 776 L 562 910 L 92 910 Z" fill="#1b1916"/>
+      <g fill="none" stroke="#ebe1cf" stroke-opacity=".2" stroke-width="1.2">
+        <path d="M 120 862 C 192 826 250 848 308 812 C 368 776 420 800 502 750"/>
+        <path d="M 106 884 C 190 848 262 868 328 830 C 390 794 452 810 534 764"/>
+        <path d="M 142 896 C 210 874 278 886 346 850 C 406 818 462 830 548 794"/>
+      </g>
+      <g fill="none" stroke="#b28b52" stroke-opacity=".55" stroke-width="1">
+        <path d="M 214 836 C 250 812 282 826 306 796 C 336 760 372 776 396 746"/>
+        <path d="M 380 742 C 408 730 438 744 470 724"/>
+      </g>
+      <!-- 沙盘棋子 -->
+      <circle cx="438" cy="816" r="9" fill="#b4462e"/>
+      <circle cx="482" cy="836" r="9" fill="#ebe1cf" stroke="#1b1916" stroke-width="2"/>
+      <circle cx="458" cy="862" r="9" fill="#ebe1cf" stroke="#1b1916" stroke-width="2"/>
+      <path d="M 438 816 L 482 836 L 458 862 Z" fill="none" stroke="#b28b52" stroke-opacity=".7" stroke-dasharray="3 4"/>
+      <!-- 纸页上的朱印 -->
+      <g transform="rotate(3 512 850)">
+        <rect x="488" y="826" width="48" height="48" rx="2" fill="#b4462e"/>
+        <text x="512" y="845" text-anchor="middle" font-family="'Songti SC','STSong','SimSun',Georgia,serif" font-size="16" font-weight="700" fill="#ebe1cf">砚</text>
+        <text x="512" y="863" text-anchor="middle" font-family="'Songti SC','STSong','SimSun',Georgia,serif" font-size="16" font-weight="700" fill="#ebe1cf">边</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- 出鞘之剑 -->
+  <g transform="translate(300 580) rotate(27)" filter="url(#swordShadow)">
+    <polygon points="-16,42 16,42 16,-330 0,-400 -16,-330" fill="#eee5d4"/>
+    <line x1="0" y1="-370" x2="0" y2="42" stroke="#b5a78d" stroke-width="1.4"/>
+    <rect x="-56" y="30" width="112" height="14" rx="2" fill="#b28b52"/>
+    <rect x="-58" y="42" width="116" height="5" rx="2" fill="#8f6d3e"/>
+    <rect x="-19" y="47" width="38" height="318" rx="4" fill="#12110f" stroke="#b28b52" stroke-width="1.5"/>
+    <rect x="-19" y="68" width="38" height="9" fill="#b28b52" opacity=".85"/>
+    <rect x="-19" y="340" width="38" height="12" fill="#b28b52" opacity=".85"/>
+    <path d="M -19 365 H 19 L 0 390 Z" fill="#12110f" stroke="#b28b52" stroke-width="1.5"/>
+    <path d="M -6 58 L -6 -318" stroke="#ffffff" stroke-opacity=".35" stroke-width="1"/>
+  </g>
+
+  <!-- 右侧竖排题字 -->
+  <g font-family="'Noto Serif SC','Source Han Serif SC','Songti SC','STSong','SimSun',Georgia,serif" font-size="62" font-weight="600" fill="#e9dfcc" text-anchor="middle">
+    <text x="708" y="536">纸</text>
+    <text x="708" y="618">页</text>
+    <text x="708" y="700">与</text>
+    <text x="708" y="782">沙</text>
+    <text x="708" y="864">盘</text>
+  </g>
+  <rect x="686" y="900" width="44" height="44" rx="2" fill="#b4462e"/>
+  <text x="708" y="929" text-anchor="middle" font-family="'Songti SC','STSong','SimSun',Georgia,serif" font-size="24" font-weight="700" fill="#ebe1cf">砚</text>
+
+  <!-- 底部说明 -->
+  <line x1="64" y1="948" x2="776" y2="948" stroke="#e9dfcc" stroke-opacity=".22"/>
+  <text x="64" y="978" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="12" letter-spacing="1.6" fill="#cbbda6">图版 01 · 纸页与沙盘 — 工作室视觉草图</text>
+  <text x="776" y="978" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="12" letter-spacing="1.6" fill="#cbbda6">文学 / 独立游戏 / 创意实验</text>
+</svg>

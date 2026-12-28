@@ -1,0 +1,93 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../config';
+import { withBase } from '../lib/url';
+---
+
+<BaseLayout title="页面未找到" description="这一页还没有写出来。" noindex>
+  <section class="not-found" aria-labelledby="not-found-title">
+    <div class="container not-found__inner">
+      <p class="eyebrow">404 / Not Found</p>
+      <h1 id="not-found-title">这一页，<br /><em>还没有写出来。</em></h1>
+      <p class="not-found__text">
+        它可能被移到了别处，也可能只是还没有开始。不如回到工作室的首页，看看正在成形中的东西。
+      </p>
+      <div class="not-found__actions">
+        <a class="btn" href={withBase('/')}>
+          回到首页
+          <Icon name="arrow-right" />
+        </a>
+        <a class="btn btn--ghost" href={withBase('/writings/')}>读点文字</a>
+      </div>
+      <span class="not-found__mark" aria-hidden="true">{site.seal}</span>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    position: relative;
+    overflow: hidden;
+    padding-block: clamp(72px, 11vw, 152px);
+  }
+
+  .not-found__inner {
+    position: relative;
+  }
+
+  .not-found h1 {
+    margin-top: 22px;
+    color: var(--ink);
+    font-family: var(--font-serif);
+    font-size: clamp(2.8rem, 1.9rem + 4vw, 5.3rem);
+    font-weight: 700;
+    line-height: 1.18;
+    letter-spacing: 0.02em;
+  }
+
+  .not-found h1 em {
+    color: var(--cinnabar-deep);
+    font-style: normal;
+  }
+
+  .not-found__text {
+    max-width: 30em;
+    margin-top: 24px;
+    color: var(--ink-soft);
+    font-family: var(--font-serif);
+    font-size: clamp(1rem, 0.95rem + 0.25vw, 1.12rem);
+    line-height: 2;
+    letter-spacing: 0.02em;
+  }
+
+  .not-found__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 32px;
+  }
+
+  .not-found__mark {
+    position: absolute;
+    top: -0.1em;
+    right: 0;
+    z-index: -1;
+    color: var(--cinnabar);
+    font-family: var(--font-serif);
+    font-size: clamp(13rem, 28vw, 24rem);
+    font-weight: 700;
+    line-height: 1;
+    opacity: 0.055;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  @media (max-width: 560px) {
+    .not-found__mark {
+      top: auto;
+      bottom: -0.2em;
+      right: -0.05em;
+    }
+  }
+</style>

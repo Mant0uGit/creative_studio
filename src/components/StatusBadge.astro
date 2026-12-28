@@ -1,0 +1,11 @@
+---
+import { statusClass, type WorkStatus } from '../lib/format';
+
+interface Props {
+  status: WorkStatus;
+  class?: string;
+}
+const { status, class: className } = Astro.props;
+---
+
+<span class:list={['status', statusClass[status], className]}>{status}</span>

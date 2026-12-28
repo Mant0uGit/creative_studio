@@ -1,0 +1,277 @@
+---
+import { withBase } from '../lib/url';
+import { formatDate, toIsoDate, type WorkStatus, type DateInput } from '../lib/format';
+import StatusBadge from './StatusBadge.astro';
+import Icon from './Icon.astro';
+
+interface Props {
+  href: string;
+  index: string;
+  kind: 'writing' | 'game';
+  title: string;
+  description: string;
+  date: DateInput;
+  category: string;
+  cover: string;
+  coverAlt?: string;
+  status: WorkStatus;
+  tags: string[];
+  reverse?: boolean;
+  headingLevel?: 'h2' | 'h3';
+  linkLabel?: string;
+}
+
+const {
+  href,
+  index,
+  kind,
+  title,
+  description,
+  date,
+  category,
+  cover,
+  coverAlt,
+  status,
+  tags,
+  reverse = false,
+  headingLevel = 'h3',
+  linkLabel = kind === 'game' ? '查看项目档案' : '阅读作品',
+} = Astro.props;
+
+const Heading = headingLevel;
+const url = withBase(href);
+const width = kind === 'writing' ? 800 : 1200;
+const height = kind === 'writing' ? 1000 : 800;
+---
+
+<article class:list={['feature', `feature--${kind}`, { 'feature--reverse': reverse }]}>
+  <a class="feature__cover" href={url} aria-label={title}>
+    <span class="feature__plate">
+      <img
+        src={withBase(cover)}
+        alt={coverAlt ?? ''}
+        width={width}
+        height={height}
+        loading="lazy"
+        decoding="async"
+      />
+    </span>
+  </a>
+
+  <div class="feature__body">
+    <div class="feature__meta">
+      <span class="feature__no">{index}</span>
+      <span class="feature__category">{category}</span>
+      <StatusBadge status={status} />
+      <time class="feature__date" datetime={toIsoDate(date)}>{formatDate(date)}</time>
+    </div>
+
+    <Heading class="feature__title">
+      <a href={url}>{title}</a>
+    </Heading>
+
+    <p class="feature__desc">{description}</p>
+
+    {
+      tags.length > 0 && (
+        <ul class="tag-list feature__tags" aria-label="标签">
+          {tags.slice(0, 4).map((tag) => (
+            <li class="tag">{tag}</li>
+          ))}
+        </ul>
+      )
+    }
+
+    <a class="text-link feature__link" href={url}>
+      {linkLabel}
+      <Icon name="arrow-right" />
+    </a>
+  </div>
+</article>
+
+<style>
+  .feature {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: clamp(28px, 5vw, 80px);
+    align-items: center;
+  }
+
+  .feature--game {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+
+  .feature--reverse .feature__cover {
+    order: 2;
+  }
+
+  .feature--reverse .feature__body {
+    order: 1;
+  }
+
+  .feature__cover {
+    position: relative;
+    display: block;
+    max-width: 470px;
+    width: 100%;
+    justify-self: center;
+  }
+
+  .feature--game .feature__cover {
+    max-width: none;
+  }
+
+  .feature__cover::before {
+    content: "";
+    position: absolute;
+    inset: 16px -16px -16px 16px;
+    border: 1px solid var(--line-strong);
+    z-index: 0;
+    pointer-events: none;
+    transition: transform 0.55s var(--ease);
+  }
+
+  .feature--game .feature__cover::before {
+    border-color: rgba(166, 58, 39, 0.5);
+  }
+
+  .feature__plate {
+    position: relative;
+    z-index: 1;
+    display: block;
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+    background: var(--paper-deep);
+  }
+
+  .feature--game .feature__plate {
+    aspect-ratio: 3 / 2;
+  }
+
+  .feature__plate img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s var(--ease-out);
+  }
+
+  .feature__cover:hover .feature__plate img {
+    transform: scale(1.025);
+  }
+
+  .feature__cover:hover::before {
+    transform: translate(6px, 6px);
+  }
+
+  .feature__body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .feature__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    width: 100%;
+    padding-bottom: 18px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .feature__no {
+    color: var(--cinnabar);
+    font-family: var(--font-serif);
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.04em;
+  }
+
+  .feature__category {
+    color: var(--ink-soft);
+    font-size: 0.78rem;
+    line-height: 1.4;
+    letter-spacing: 0.1em;
+  }
+
+  .feature__date {
+    margin-left: auto;
+    color: var(--muted);
+    font-size: 0.74rem;
+    line-height: 1.4;
+    letter-spacing: 0.1em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .feature__title {
+    margin: 0;
+    color: var(--ink);
+    font-family: var(--font-serif);
+    font-size: clamp(2.2rem, 1.55rem + 2.5vw, 3.8rem);
+    font-weight: 700;
+    line-height: 1.16;
+    letter-spacing: 0.02em;
+  }
+
+  .feature__title a {
+    transition: color 0.25s var(--ease);
+  }
+
+  .feature__title a:hover {
+    color: var(--cinnabar-deep);
+  }
+
+  .feature__desc {
+    margin-top: 20px;
+    color: var(--ink-soft);
+    font-family: var(--font-serif);
+    font-size: clamp(0.98rem, 0.94rem + 0.2vw, 1.08rem);
+    line-height: 1.95;
+    letter-spacing: 0.02em;
+    text-wrap: pretty;
+  }
+
+  .feature__tags {
+    margin-top: 22px;
+  }
+
+  .feature__link {
+    margin-top: 28px;
+  }
+
+  @media (max-width: 900px) {
+    .feature,
+    .feature--game {
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .feature--reverse .feature__cover,
+    .feature--reverse .feature__body {
+      order: initial;
+    }
+
+    .feature__cover {
+      max-width: 420px;
+      justify-self: start;
+      margin-right: 16px;
+    }
+
+    .feature--game .feature__cover {
+      max-width: none;
+      margin-right: 0;
+      width: calc(100% - 16px);
+    }
+
+    .feature__cover::before {
+      inset: 12px -12px -12px 12px;
+    }
+
+    .feature__title {
+      font-size: clamp(2rem, 1.5rem + 2.4vw, 2.8rem);
+    }
+  }
+</style>
