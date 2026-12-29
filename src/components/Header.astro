@@ -52,7 +52,7 @@ const navItems = site.nav.map((item) => ({
             </a>
           ))
         }
-        <p class="mobile-nav__note">{site.tagline}</p>
+        {site.tagline && <p class="mobile-nav__note">{site.tagline}</p>}
       </nav>
     </details>
   </div>

@@ -5,71 +5,52 @@ import { site } from '../config';
 import { withBase } from '../lib/url';
 
 const toc = [
-  { href: '#position', no: '01', label: '工作室定位' },
-  { href: '#now', no: '02', label: '正在做的事' },
-  { href: '#way', no: '03', label: '创作方式' },
+  { href: '#about', no: '01', label: '关于' },
+  { href: '#now', no: '02', label: '正在做' },
 ];
 
 const works = [
   {
     no: '01',
     title: '文字创作',
-    desc: '短篇、散文与互动叙事。《出鞘》正在写作中，另一个互动式武侠小说项目还在整理最初的设定。',
+    desc: '短篇小说、散文与互动叙事。目前放了两篇尚在创作或构思中的作品，附有创作说明。',
     href: '/writings/',
-    linkLabel: '进入文字创作',
+    linkLabel: '查看文字创作',
   },
   {
     no: '02',
     title: '独立游戏',
-    desc: '《三国策略推演》是一款以东汉末年为背景的历史策略推演游戏，目前处于持续开发阶段；下一部作品的位置也已经留好。',
+    desc: '《三国策略推演》是一款以东汉末年为背景的个人策略游戏，目前仍在开发中。',
     href: '/games/',
-    linkLabel: '进入游戏作品',
+    linkLabel: '查看游戏作品',
   },
   {
     no: '03',
-    title: '创作日志',
-    desc: '记录进展、卡住的地方和重新想清楚的过程。没完成的部分，也会如实写在里面。',
-    href: '/journal/',
-    linkLabel: '阅读创作日志',
-  },
-];
-
-const principles = [
-  {
-    no: '01',
-    title: '诚实',
-    desc: '构思中、创作中、开发中、已发布。状态如实标注，不用「即将上线」来吊胃口。',
-  },
-  {
-    no: '02',
-    title: '克制',
-    desc: '先想清楚为什么做，再决定做多少。不为了展示技术而增加复杂度，也不为了热闹而填满页面。',
-  },
-  {
-    no: '03',
-    title: '长久',
-    desc: '希望这些作品能被慢慢做完，也能被慢慢读完。慢一点，做久一点。',
+    title: '理解世界',
+    desc: '我的个人学习与阅读笔记，按学科知识、专题研究、现实观察和判断与复盘整理。',
+    href: '/learning/',
+    linkLabel: '进入理解世界',
   },
 ];
 ---
 
 <BaseLayout
   title="关于"
-  description="关于砚边工作室：一间个人的创作工作室，关注文学写作、历史策略游戏与互动叙事实验。"
+  description="关于 Mant0u 的作品集：文字创作、游戏作品与个人学习笔记。"
 >
   <header class="about-hero">
     <div class="container">
-      <p class="eyebrow">ABOUT / 关于工作室</p>
+      <p class="eyebrow">ABOUT / 关于</p>
       <div class="about-hero__grid">
-        <h1>一间很小的工作室，<br /><em>想做很久的作品。</em></h1>
+        <h1>关于这个<br /><em>作品集。</em></h1>
         <div class="about-hero__aside">
           <p>
-            {site.name}是一间个人的创作工作室。这里没有团队合影，也没有业务清单，只有一些想认真做完的作品。
+            这里是 Mant0u 的个人作品集，收录我的文字创作、游戏作品与学习笔记。
           </p>
           <dl class="about-facts">
-            <div><dt>形态</dt><dd>个人工作室</dd></div>
-            <div><dt>方向</dt><dd>文学 · 独立游戏 · 创意实验</dd></div>
-            <div><dt>状态</dt><dd>持续创作中 · 始于 {site.established}</dd></div>
+            <div><dt>内容</dt><dd>文字 · 游戏 · 学习笔记</dd></div>
+            <div><dt>更新</dt><dd>随项目与学习进展</dd></div>
+            <div><dt>始于</dt><dd>{site.established}</dd></div>
           </dl>
         </div>
       </div>
@@ -94,20 +75,20 @@ const principles = [
       </aside>
 
       <div class="about-copy">
-        <section id="position" aria-labelledby="position-title">
+        <section id="about" aria-labelledby="about-title">
           <p class="about-copy__no">01</p>
-          <h2 id="position-title">为什么把写作与游戏放在一起</h2>
+          <h2 id="about-title">这个网站有什么</h2>
           <p>
-            因为它们都在处理同一个问题：人在某种处境里，会怎么做选择。文字把选择写进人物的迟疑与行动里；游戏把选择写进规则、代价与后果里。
+            这个作品集收录三类内容：文字创作、游戏作品和理解世界。
           </p>
           <p>
-            「砚边」是一个暂定的名字。砚是磨墨的地方，也是案头最安静的一角——提醒自己，把东西磨细，再拿出来。
+            文字创作放小说、散文和互动叙事；游戏作品记录我做的独立游戏；理解世界是我的个人学习与阅读笔记，按学科和专题慢慢整理。
           </p>
         </section>
 
         <section id="now" aria-labelledby="now-title">
           <p class="about-copy__no">02</p>
-          <h2 id="now-title">正在做的三件事</h2>
+          <h2 id="now-title">正在做</h2>
 
           <ol class="about-works">
             {
@@ -131,26 +112,6 @@ const principles = [
             }
           </ol>
         </section>
-
-        <section id="way" aria-labelledby="way-title">
-          <p class="about-copy__no">03</p>
-          <h2 id="way-title">创作方式</h2>
-          <p>
-            如果一定要总结现在的做法，大概是下面这三条。它们不是口号，更像是给自己定的工作纪律。
-          </p>
-
-          <div class="about-principles">
-            {
-              principles.map((item) => (
-                <article class="about-principle">
-                  <span class="about-principle__no">{item.no}</span>
-                  <h3>{item.title}</h3>
-                  <p>{item.desc}</p>
-                </article>
-              ))
-            }
-          </div>
-        </section>
       </div>
     </div>
   </div>
@@ -159,7 +120,7 @@ const principles = [
     <div class="container about-contact__inner">
       <div>
         <p class="eyebrow about-contact__eyebrow">Contact / 联系</p>
-        <h2 id="contact-title">如果你想聊聊作品，<br />或者一起做点什么。</h2>
+        <h2 id="contact-title">联系</h2>
       </div>
 
       <div class="about-contact__side">

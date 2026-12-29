@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getLearningEntries, learningGroups, learningHref } from '../../lib/learning';
+const entries = await getLearningEntries();
+const groups = learningGroups(entries);
+const latest = entries.slice(0, 6);
+const searchable = entries.map((entry) => ({ title: entry.data.title, summary: entry.data.summary, category: entry.data.category, tags: entry.data.tags, content: entry.body, href: learningHref(entry.id) }));
+---
+<BaseLayout title="理解世界" description="从问题出发，连接学科知识与现实观察，形成可以检验和修正的判断。">
+  <section class="learning-hero">
+    <p class="learning-kicker">PERSONAL STUDY · OPEN READING ROOM</p>
+    <h1>理解世界</h1>
+    <p class="learning-lead">从问题出发，学习解释现实所需的知识；把因果机制写清楚，让判断接受事实检验。</p>
+    <a class="learning-text-link" href="#subjects">进入知识地图 <span aria-hidden="true">↓</span></a>
+  </section>
+  <div class="learning-shell">
+    <main class="learning-main">
+      <section class="learning-search" id="search" aria-labelledby="search-title">
+        <div><p class="learning-kicker">FIND A NOTE</p><h2 id="search-title">搜索知识库</h2></div>
+        <label class="learning-searchbox"><span class="sr-only">搜索文章标题、摘要、分类和标签</span><input id="learning-search" type="search" placeholder="输入关键词…" autocomplete="off"/><span aria-hidden="true">⌕</span></label>
+        <p id="learning-search-status" class="learning-search-status" aria-live="polite"></p>
+      </section>
+      <section class="learning-section" id="subjects">
+        <div class="learning-section-heading"><div><p class="learning-kicker">SUBJECTS & TOPICS</p><h2>按主题阅读</h2></div><span>{entries.length} 篇笔记</span></div>
+        {groups.length ? <div class="learning-groups">{groups.map(([category, items]) => <section class="learning-group"><h3>{category}<span>{String(items.length).padStart(2,'0')}</span></h3><ul>{items.map((entry) => <li><a href={learningHref(entry.id)}>{entry.data.title}<span aria-hidden="true">↗</span></a><p>{entry.data.summary}</p></li>)}</ul></section>)}</div> : <p class="learning-empty">还没有公开的笔记。之后发布的文章会出现在这里。</p>}
+      </section>
+      <section class="learning-section learning-recent" id="latest">
+        <div class="learning-section-heading"><div><p class="learning-kicker">LATEST NOTES</p><h2>最新笔记</h2></div></div>
+        {latest.length ? <ul class="learning-recent-list">{latest.map((entry) => <li><a href={learningHref(entry.id)}><span><small>{entry.data.category} · {entry.data.updated.toLocaleDateString('zh-CN')}</small><strong>{entry.data.title}</strong></span><span class="learning-recent-summary">{entry.data.summary}</span><span aria-hidden="true">↗</span></a></li>)}</ul> : <p class="learning-empty">还没有公开的笔记。</p>}
+      </section>
+      <section class="learning-section learning-method"><p class="learning-kicker">A QUESTION-LED PRACTICE</p><h2>从问题开始，<br/>在证据中修正。</h2><p>历史与现实事件提出问题，学科知识提供分析工具，判断与复盘记录哪些推理经得起后续事实检验。</p></section>
+    </main>
+    <aside class="learning-aside"><p class="learning-kicker">READING ROOM</p><h2>学习路径</h2><nav aria-label="阅读室导航"><a href="#subjects">学科与专题</a><a href="#latest">最新笔记</a><a href="#search">搜索全部文章</a></nav><p>笔记会按学科与主题整理，并持续更新。</p></aside>
+  </div>
+  <script define:vars={{ searchable }}>
+    const input = document.querySelector('#learning-search');
+    const status = document.querySelector('#learning-search-status');
+    let results;
+    input?.addEventListener('input', () => {
+      const query = input.value.trim().toLocaleLowerCase();
+      if (!query) { results?.remove(); results = undefined; status.textContent = ''; return; }
+      const matches = searchable.filter((item) => `${item.title} ${item.summary} ${item.category} ${item.tags.join(' ')} ${item.content}`.toLocaleLowerCase().includes(query));
+      if (!results) { results = document.createElement('div'); results.className = 'learning-search-results'; input.closest('.learning-search').append(results); }
+      results.replaceChildren();
+      status.textContent = `${matches.length} 条结果`;
+      for (const item of matches) { const a = document.createElement('a'); a.href = item.href; const strong = document.createElement('strong'); strong.textContent = item.title; const small = document.createElement('small'); small.textContent = `${item.category} · ${item.summary}`; a.append(strong, small); results.append(a); }
+      if (!matches.length) results.textContent = '没有找到匹配文章。';
+    });
+  </script>
+</BaseLayout>
+<style>
+.learning-hero{max-width:1240px;margin:0 auto;padding:clamp(78px,11vw,148px) var(--gutter) clamp(58px,8vw,100px);border-bottom:1px solid var(--line)}.learning-kicker{margin:0 0 14px;color:var(--cinnabar-deep);font-size:.68rem;letter-spacing:.19em;font-weight:650}.learning-hero h1{margin:0;font:600 clamp(3rem,8vw,6.4rem)/1.08 var(--font-serif);letter-spacing:.04em}.learning-lead{max-width:660px;margin:24px 0;color:var(--ink-soft);font:clamp(1.02rem,2vw,1.24rem)/1.95 var(--font-serif)}.learning-text-link{display:inline-flex;gap:16px;margin-top:18px;color:var(--cinnabar-deep);font-size:.86rem}.learning-shell{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:clamp(38px,7vw,100px);max-width:1240px;margin:0 auto;padding:58px var(--gutter) 110px}.learning-main{min-width:0}.learning-search{position:relative;display:grid;grid-template-columns:1fr minmax(220px,380px);gap:8px 28px;align-items:end;padding:0 0 38px;border-bottom:1px solid var(--line)}.learning-search h2,.learning-section h2{margin:0;font:500 clamp(1.6rem,3vw,2.1rem)/1.35 var(--font-serif)}.learning-searchbox{display:flex;align-items:center;border-bottom:1px solid var(--line-strong)}.learning-searchbox input{width:100%;padding:12px 2px;border:0;background:transparent;color:var(--ink);font:inherit;outline:none}.learning-searchbox>span{font-size:1.5rem}.learning-search-status{grid-column:2;margin:0;color:var(--muted);font-size:.8rem}.learning-search-results{position:absolute;z-index:3;top:100%;right:0;width:min(100%,420px);max-height:360px;overflow:auto;background:var(--surface);border:1px solid var(--line);box-shadow:0 12px 30px #1c191615}.learning-search-results a{display:grid;gap:4px;padding:13px 16px;border-bottom:1px solid var(--line)}.learning-search-results a:hover{background:var(--paper-deep)}.learning-search-results small{color:var(--muted);line-height:1.55}.learning-section{padding:48px 0;border-bottom:1px solid var(--line)}.learning-section-heading{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:26px}.learning-section-heading>span{color:var(--muted);font-size:.8rem}.learning-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(22px,5vw,72px)}.learning-group{padding:20px 0 16px;border-top:1px solid var(--line-strong)}.learning-group h3{display:flex;justify-content:space-between;margin:0 0 13px;font:600 1.08rem var(--font-serif)}.learning-group h3 span{color:var(--muted);font: .68rem var(--font-sans)}.learning-group ul,.learning-recent-list{list-style:none;padding:0;margin:0}.learning-group li{padding:8px 0}.learning-group li>a{display:flex;justify-content:space-between;gap:12px;font-family:var(--font-serif);font-size:1rem}.learning-group li>a span{color:var(--cinnabar)}.learning-group li p{margin:3px 0;color:var(--muted);font-size:.8rem;line-height:1.6}.learning-recent-list li{border-top:1px solid var(--line)}.learning-recent-list a{display:grid;grid-template-columns:minmax(140px,.9fr) minmax(0,1.2fr) 16px;gap:20px;align-items:center;padding:17px 0}.learning-recent-list a>span:first-child{display:grid;gap:4px}.learning-recent-list small{color:var(--muted);font-size:.7rem}.learning-recent-list strong{font:500 1rem var(--font-serif)}.learning-recent-summary{color:var(--ink-soft);font-size:.83rem}.learning-recent-list a>span:last-child{color:var(--cinnabar)}.learning-empty{color:var(--muted);font-size:.92rem}.learning-method{padding:60px 0 20px}.learning-method h2{font-size:clamp(2rem,4vw,3.3rem);line-height:1.5}.learning-method>p:last-child{max-width:540px;color:var(--muted)}.learning-aside{align-self:start;position:sticky;top:120px;padding-top:2px}.learning-aside h2{font:500 1.12rem var(--font-serif)}.learning-aside nav{display:grid;margin:20px 0}.learning-aside nav a{padding:9px 0;border-bottom:1px solid var(--line);color:var(--ink-soft);font-size:.83rem}.learning-aside>p:last-child{color:var(--muted);font-size:.76rem;line-height:1.8}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:760px){.learning-shell{grid-template-columns:1fr;padding-top:36px}.learning-aside{position:static;grid-row:1;padding:18px 0;border-bottom:1px solid var(--line)}.learning-aside h2{margin:0}.learning-aside nav{grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}.learning-aside nav a{font-size:.74rem}.learning-aside>p:last-child{margin-bottom:0}.learning-search{grid-template-columns:1fr;gap:14px}.learning-search-status{grid-column:1}.learning-groups{grid-template-columns:1fr}.learning-recent-list a{grid-template-columns:1fr 14px;gap:6px}.learning-recent-summary{grid-column:1}.learning-recent-list a>span:last-child{grid-column:2;grid-row:1/3}}
+</style>

@@ -1,14 +1,19 @@
 {
-  "name": "yanbian-studio",
+  "name": "mant0u-portfolio",
   "type": "module",
   "version": "0.1.0",
   "private": true,
-  "description": "砚边工作室 —— 一个关于文字、独立游戏与创意实验的个人创作工作室网站",
+  "description": "Mant0u的个人作品集：文字创作、游戏作品与学习笔记",
   "scripts": {
+    "sync:learning": "node scripts/sync-learning.mjs",
+    "predev": "node scripts/sync-learning.mjs",
     "dev": "astro dev",
     "start": "astro dev",
+    "prebuild": "node scripts/sync-learning.mjs",
     "build": "astro build",
+    "prepreview": "node scripts/sync-learning.mjs",
     "preview": "astro preview",
+    "precheck": "node scripts/sync-learning.mjs",
     "check": "astro check",
     "astro": "astro"
   },

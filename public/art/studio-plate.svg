@@ -33,7 +33,7 @@
   <circle cx="604" cy="288" r="130" fill="none" stroke="#efe5d4" stroke-opacity=".18"/>
 
   <!-- 顶部眉题 -->
-  <text x="64" y="86" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="12" letter-spacing="3.4" fill="#cbbda6">YANBIAN STUDIO</text>
+  <text x="64" y="86" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="12" letter-spacing="3.4" fill="#cbbda6">MANT0U PORTFOLIO</text>
   <text x="776" y="86" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="12" letter-spacing="3" fill="#cbbda6">PLATE 01 — 2026</text>
   <line x1="64" y1="106" x2="776" y2="106" stroke="#e9dfcc" stroke-opacity=".24"/>
 
@@ -56,7 +56,7 @@
       <line x1="170" y1="786" x2="530" y2="786"/><line x1="170" y1="816" x2="530" y2="816"/>
     </g>
     <line x1="150" y1="170" x2="150" y2="892" stroke="#b4462e" stroke-opacity=".45"/>
-    <text x="170" y="194" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="12" letter-spacing="2.4" fill="#7a6f60">砚边手稿 · 第一辑</text>
+    <text x="170" y="194" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="12" letter-spacing="2.4" fill="#7a6f60">Mant0u 手稿 · 第一辑</text>
 
     <!-- 手稿正文 -->
     <text x="176" y="294" font-family="'Noto Serif SC','Source Han Serif SC','Songti SC','STSong','SimSun',Georgia,serif" font-size="31" font-weight="600" fill="#1b1916">在有限的规则里，</text>
@@ -85,7 +85,7 @@
       <!-- 纸页上的朱印 -->
       <g transform="rotate(3 512 850)">
         <rect x="488" y="826" width="48" height="48" rx="2" fill="#b4462e"/>
-        <text x="512" y="845" text-anchor="middle" font-family="'Songti SC','STSong','SimSun',Georgia,serif" font-size="16" font-weight="700" fill="#ebe1cf">砚</text>
+        <text x="512" y="845" text-anchor="middle" font-family="'Songti SC','STSong','SimSun',Georgia,serif" font-size="16" font-weight="700" fill="#ebe1cf">馒</text>
         <text x="512" y="863" text-anchor="middle" font-family="'Songti SC','STSong','SimSun',Georgia,serif" font-size="16" font-weight="700" fill="#ebe1cf">边</text>
       </g>
     </g>
@@ -113,7 +113,7 @@
     <text x="708" y="864">盘</text>
   </g>
   <rect x="686" y="900" width="44" height="44" rx="2" fill="#b4462e"/>
-  <text x="708" y="929" text-anchor="middle" font-family="'Songti SC','STSong','SimSun',Georgia,serif" font-size="24" font-weight="700" fill="#ebe1cf">砚</text>
+  <text x="708" y="929" text-anchor="middle" font-family="'Songti SC','STSong','SimSun',Georgia,serif" font-size="24" font-weight="700" fill="#ebe1cf">馒</text>
 
   <!-- 底部说明 -->
   <line x1="64" y1="948" x2="776" y2="948" stroke="#e9dfcc" stroke-opacity=".22"/>

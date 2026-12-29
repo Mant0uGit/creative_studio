@@ -18,7 +18,7 @@ const links = site.nav.filter((item) => item.key !== 'home');
             <span class="footer-en">{site.englishName}</span>
           </span>
         </a>
-        <p class="footer-tagline">{site.tagline}</p>
+        {site.tagline && <p class="footer-tagline">{site.tagline}</p>}
       </div>
 
       <nav class="footer-col" aria-label="页脚导航">
@@ -35,17 +35,17 @@ const links = site.nav.filter((item) => item.key !== 'home');
       </nav>
 
       <div class="footer-col footer-col--about">
-        <p class="footer-col__title">工作室</p>
+        <p class="footer-col__title">关于</p>
         <p class="footer-about-text">
-          一间个人的创作工作室，持续写作、做游戏，也记录那些还在成形中的想法。
+          个人作品集，收录文字创作、游戏作品与学习笔记。
         </p>
-        <p class="footer-state"><span aria-hidden="true"></span>持续创作中 · 始于 {site.established}</p>
+        <p class="footer-state"><span aria-hidden="true"></span>始于 {site.established}</p>
       </div>
     </div>
 
     <div class="footer-bottom">
       <p>© {year} {site.name}</p>
-      <p class="footer-bottom__mid">文学 · 独立游戏 · 创意实验</p>
+      <p class="footer-bottom__mid">文字 · 游戏 · 学习笔记</p>
       <a class="footer-top-link" href="#top">回到顶部 <Icon name="arrow-up-right" /></a>
     </div>
   </div>

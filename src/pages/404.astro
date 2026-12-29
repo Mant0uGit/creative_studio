@@ -9,16 +9,16 @@ import { withBase } from '../lib/url';
   <section class="not-found" aria-labelledby="not-found-title">
     <div class="container not-found__inner">
       <p class="eyebrow">404 / Not Found</p>
-      <h1 id="not-found-title">这一页，<br /><em>还没有写出来。</em></h1>
+      <h1 id="not-found-title">页面<em>未找到</em></h1>
       <p class="not-found__text">
-        它可能被移到了别处，也可能只是还没有开始。不如回到工作室的首页，看看正在成形中的东西。
+        这个地址没有对应页面，可能是链接写错了，或者页面已被移动。可以回到首页继续浏览。
       </p>
       <div class="not-found__actions">
         <a class="btn" href={withBase('/')}>
           回到首页
           <Icon name="arrow-right" />
         </a>
-        <a class="btn btn--ghost" href={withBase('/writings/')}>读点文字</a>
+        <a class="btn btn--ghost" href={withBase('/writings/')}>查看文字作品</a>
       </div>
       <span class="not-found__mark" aria-hidden="true">{site.seal}</span>
     </div>

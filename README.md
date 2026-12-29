@@ -1,351 +1,202 @@
-# 砚边工作室 · 个人创作作品集网站
+# Mant0u的作品集
 
-一间独立创作工作室的个人主页：用一个安静、有辨识度的中文作品集网站，长期承载**文学创作、独立游戏与创意实验**。
+个人作品集网站，使用 Astro 静态构建并发布到 GitHub Pages。
 
-视觉概念是「**纸页与沙盘**」：宣纸底色、墨色文字、朱砂与黛青点缀；宋体负责标题与长文阅读，黑体负责界面。所有封面、图版与概念画面都是本项目原创的本地 SVG，不依赖外部图片、字体 CDN 或第三方脚本。
+- **线上地址**：<https://mant0ugit.github.io/creative_studio/>
+- **源码仓库**：<https://github.com/Mant0uGit/creative_studio>
+- **站点名称**：Mant0u的作品集
+- **印章**：馒
 
-> **当前状态：已发布上线。** 源码位于公开仓库 `Mant0uGit/creative_studio`，由 GitHub Actions 自动构建并部署到 GitHub Pages。
-> **访问地址：** <https://mant0ugit.github.io/creative_studio/>（每次向 `main` 推送都会自动更新）。
-> 工作室名称「砚边工作室」、封面、简介与联系方式都是可替换的占位内容。
-> 目前所有作品分别处于「构思中」「创作中」「开发中」，**没有已发布作品、没有试玩/下载链接、也没有奖项或玩家数量等未经提供的数据**。游戏详情页的图片均已明确标注为「概念示意 · 非实机画面」。
+## 当前栏目
 
----
+| 栏目 | 路径 | 内容 |
+| --- | --- | --- |
+| 首页 | `/creative_studio/` | 简介、近期项目、精选作品、理解世界入口、关于 |
+| 文字创作 | `/creative_studio/writings/` | 文字作品列表与详情 |
+| 游戏作品 | `/creative_studio/games/` | 游戏项目列表与详情 |
+| 理解世界 | `/creative_studio/learning/` | 个人学习与阅读笔记，支持搜索、分类、文章目录与上一篇/下一篇 |
+| 关于 | `/creative_studio/about/` | 网站与个人介绍 |
 
-## 界面预览
+原「创作日志」栏目与首页「最近更新」板块已移除。
 
-第一版页面截图（完整页面为长图，可点击查看原图）：
+站点标语 `site.tagline` 目前为空，因此页头和页脚不显示副标题。如果想补一句，在 `src/config.ts` 填入即可自动显示。
 
-| 首页 · 桌面端 | 首页 · 移动端 |
-| --- | --- |
-| [![首页桌面端](preview/home-desktop.png)](preview/home-desktop.png) | [![首页移动端](preview/home-mobile.png)](preview/home-mobile.png) |
+## 本地开发
 
-| 三国策略推演 · 详情页 | 关于工作室 |
-| --- | --- |
-| [![三国策略推演详情页](preview/games-sanguo-strategy-desktop.png)](preview/games-sanguo-strategy-desktop.png) | [![关于页面](preview/about-desktop.png)](preview/about-desktop.png) |
+环境要求：Node.js ≥ 22.23.4（当前在 Node 24.15.0 / npm 11.12.1 下验证）。
 
-更多截图见 `preview/`：移动端导航展开、文字创作列表、文字作品详情（移动端）、游戏作品列表。这些截图不参与站点构建与部署。
-
----
-
-## 1. 本地启动
-
-环境要求：**Node.js ≥ 22.23.4**（本项目在 Node v24.15.0、npm 11.12.1 下完成验证），不需要 pnpm 或全局安装 Astro。
-
-```bash
-npm install        # 安装依赖
-npm run dev        # 启动开发环境：http://localhost:4321/creative_studio/
-npm run build      # 构建静态站点到 dist/
-npm run preview    # 预览构建结果：http://localhost:4321/creative_studio/
-npm run check      # Astro + TypeScript 检查
+```powershell
+npm install
+npm run dev       # http://localhost:4321/creative_studio/
+npm run check     # Astro + TypeScript 检查
+npm run build     # 构建到 dist/
+npm run preview   # 本地预览构建结果
+npm run sync:learning  # 手动同步公开的学习笔记（dev/build/check 前也会自动执行）
 ```
 
-第一次打开若 4321 端口被占用，Astro 会自动换一个端口，以终端输出为准。
-GitHub Pages 项目站点部署在 `/creative_studio/` 子路径下，本地地址也带这个前缀；下文表格中的页面路径均相对站点根路径。
+项目配置了 GitHub Pages 项目子路径，本地地址也带 `/creative_studio/`。
 
----
-
-## 2. 当前页面
-
-共生成 13 个静态页面（12 个内容页 + 1 个 404）：
-
-| 页面 | 路径 | 说明 |
-| --- | --- | --- |
-| 首页 | `/` | 开篇宣言与原创图版、案头状态、精选作品、两条创作路径、最近更新、关于工作室 |
-| 文字创作 | `/writings/` | 文字作品列表（封面、标题、简介、分类、状态、日期、标签） |
-| 文学作品详情 | `/writings/<id>/` | 目前两篇：`chuxiao`（出鞘）、`wuxia-project`（武侠小说项目（暂名）） |
-| 游戏作品 | `/games/` | 游戏项目列表（三国策略推演、新作预留位） |
-| 游戏项目详情 | `/games/<id>/` | 目前两个：`sanguo-strategy`、`next-game` |
-| 创作日志 | `/journal/` | 按时间倒序的日志列表 |
-| 日志详情 | `/journal/<id>/` | 目前三篇：工作室手记、出鞘创作札记、三国策略推演开发手记 |
-| 关于 | `/about/` | 工作室定位、正在做的三件事、创作方式、联系方式 |
-| 404 | `/404.html` | 自定义「这一页还没有写出来」页面 |
-
-所有页面共用统一的页头、移动端导航、页脚、字体、颜色与间距系统；标题与描述为每个页面单独生成，包含 canonical、Open Graph、Twitter Card，并输出 `public/og-cover.png`（1200×630）作为分享封面。
-
----
-
-## 3. 项目目录结构
+## 目录结构
 
 ```text
 .
-├─ .github/workflows/deploy.yml # 推送到 main 后自动构建并部署到 GitHub Pages
-├─ astro.config.mjs           # Astro 配置（默认 site / base = /creative_studio/）
-├─ edgeone.json               # 备用 EdgeOne Makers 构建配置（需设置 BASE_PATH=/）
-├─ package.json               # 仅 astro + TypeScript + @astrojs/check，无 UI 框架
-├─ tsconfig.json
-├─ .gitignore                 # 忽略 node_modules、dist、.astro、.env*、.dsh 等
+├─ .github/workflows/deploy.yml  # 推送到 main 后自动构建并部署 GitHub Pages
+├─ astro.config.mjs              # site / base / 静态输出
+├─ package.json                  # Astro 7.5.3 + TypeScript；无 UI 框架
+├─ scripts/sync-learning.mjs     # 从外部知识库同步 publish: true 的笔记到仓库
 ├─ public/
-│  ├─ art/studio-plate.svg         # 首页原创图版《纸页与沙盘》
-│  ├─ covers/                      # 作品封面（原创 SVG）
-│  │  ├─ chuxiao.svg
-│  │  ├─ wuxia-project.svg
-│  │  ├─ sanguo.svg
-│  │  └─ next-game.svg
-│  ├─ images/sanguo/               # 三国策略推演的概念示意图（原创 SVG）
-│  │  ├─ concept-map.svg
-│  │  └─ concept-event.svg
-│  ├─ favicon.svg                  # 朱砂印章 favicon
-│  └─ og-cover.png                 # 1200×630 社交分享封面
-├─ src/
-│  ├─ config.ts                    # 全局配置：名称、标语、导航、联系方式
-│  ├─ content.config.ts            # 三套内容集合的 schema（Astro Content Layer）
-│  ├─ content/
-│  │  ├─ writings/                 # 文学作品 Markdown
-│  │  ├─ games/                    # 游戏项目 Markdown
-│  │  └─ journal/                  # 创作日志 Markdown
-│  ├─ components/                  # Header、Footer、WorkFeature、WorkCard、JournalRow、Notice 等 10 个组件
-│  ├─ layouts/BaseLayout.astro     # HTML 骨架 + SEO 元信息
-│  ├─ lib/                         # 日期格式化、状态样式、base 路径处理
-│  ├─ pages/                       # 首页、列表页、详情页、关于、404
-│  └─ styles/global.css            # 设计令牌与全局样式
-├─ .dsh/skills/web-artifact-designer/   # 本次使用的设计 skill（本地参考，不参与网站运行）
-└─ README.md
+│  ├─ art/studio-plate.svg       # 首页图版《纸页与沙盘》
+│  ├─ covers/                    # 文字与游戏封面
+│  ├─ images/                    # 游戏概念示意图
+│  ├─ favicon.svg                # 馒 · 站点图标
+│  └─ og-cover.png               # 1200×630 分享封面
+└─ src/
+   ├─ config.ts                  # 站点名称、印章、描述、导航、联系方式
+   ├─ content.config.ts          # writings / games / learning 内容集合
+   ├─ content/
+   │  ├─ writings/               # 文字作品 Markdown
+   │  ├─ games/                  # 游戏项目 Markdown
+   │  └─ learning/               # 已公开学习笔记的构建快照（由同步脚本生成）
+   ├─ components/                # Header、Footer、WorkFeature 等组件
+   ├─ layouts/BaseLayout.astro   # 页面骨架与 SEO 元信息
+   ├─ lib/                       # 日期、状态、base 路径、学习笔记查询
+   ├─ pages/                     # 首页、文字、游戏、理解世界、关于、404
+   └─ styles/global.css          # 全局设计令牌与样式
 ```
 
-说明：
+## 站点配置
 
-- 采用 **Astro 7.5.3** 当前推荐的 **Content Layer**：`src/content.config.ts` + `glob()` loader + `astro/zod` 定义 schema；不使用已过时的 `src/content/config.ts` 与旧版内容 API。
-- 运行时依赖只有 `astro`；`typescript` 与 `@astrojs/check` 仅用于开发检查。没有 React/Vue、Tailwind、客户端路由或多余框架，页面不发送 JavaScript 包（移动导航用原生 `<details>` 实现）。
-- `package-lock.json` 已提交，锁定可复现的依赖版本。
-- `.dsh/` 只保留在本机、被 `.gitignore` 忽略，不会提交到仓库；`node_modules/`、`dist/`、`.astro/` 与 `.env*` 同样不会提交。
+统一修改 `src/config.ts`：
 
----
+```ts
+export const site = {
+  name: 'Mant0u的作品集',
+  seal: '馒',
+  englishName: 'MANT0U PORTFOLIO',
+  tagline: '', // 留空不显示；填一句则显示在移动端菜单和页脚
+  description: '……',
+  intro: '……',
+  nav: [
+    { label: '首页', href: '/', key: 'home' },
+    { label: '文字创作', href: '/writings/', key: 'writings' },
+    { label: '游戏作品', href: '/games/', key: 'games' },
+    { label: '理解世界', href: '/learning/', key: 'learning' },
+    { label: '关于', href: '/about/', key: 'about' },
+  ],
+  contact: { email: '', note: '……' },
+  social: [],
+};
+```
 
-## 4. 设计系统速览
+- 站内路径继续写 `/writings/`、`/learning/` 这类相对于站点根的路径；内部会用 `src/lib/url.ts` 的 `withBase()` 自动加上 `/creative_studio/` 前缀。
+- 标题、导航、正文里对旧名称「砚边工作室」和旧口号已做清理；图版、封面、favicon 中的「砚」和 `YANBIAN STUDIO` 也已改为「馒」和 `MANT0U`。
 
-- **概念**：纸页与沙盘 —— 写作如手稿，游戏如推演；首页图版把「手稿纸页 → 墨色山峦 → 沙盘网格」连成同一张画面。
-- **色彩**（`src/styles/global.css` 的 `:root`）：宣纸 `#f4efe6`、深纸 `#ebe3d5`、墨色 `#1c1916`、暖灰 `#6a6156`、朱砂 `#a63a27` / `#882c1c`、黛青 `#1f2c2a`、赭金 `#c39a55`。
-- **字体**：标题、作品名与长文正文使用 `Noto Serif SC / Source Han Serif SC / Songti SC / STSong / SimSun` 宋体栈；导航、按钮、标签使用 `Noto Sans SC / PingFang SC / Microsoft YaHei` 黑体栈。全部为系统/本机字体回退，不加载外部字体 CDN。实际渲染验证显示本机使用了 **Noto Serif SC** 与 **Noto Sans SC**。
-- **版式**：内容最大宽度 1240px，流式留白 `clamp()`，4 的倍数间距刻度；标题排版偏向文学杂志与独立设计工作室——细线分隔、编号眉题、非对称跨页、局部深色面板。
-- **组件**：直角/2px 圆角的按钮与标签、编号式状态点（构思中/创作中/开发中/已发布）、带偏移描边的封面、带偏移边框的跨页作品展示、竖排寄语与印章元素。
-- **响应式**：断点 960 / 900 / 720 / 560 px；900px 以下切换为移动端导航；关键标题在 1440 / 768 / 390 px 三档宽度下逐行验证无「孤字」折行。
-- **可访问性**：语义化标题层级、跳过导航链接、`aria-current`、alt 文本、`:focus-visible` 焦点轮廓、`prefers-reduced-motion` 降级、正文/标签对比度达到 WCAG AA（自动检查全部通过）。
+## 添加文字与游戏
 
----
+文字作品放在 `src/content/writings/<id>.md`，游戏项目放在 `src/content/games/<id>.md`，新增文件会自动生成列表卡片和详情页。
 
-## 5. 内容管理：添加与修改
-
-所有内容都放在 `src/content/` 下，**新增一个 Markdown 文件，就自动多一张列表卡片和一个详情页**。文件名（去掉 `.md`）就是详情页 URL 的 `id`，建议用英文小写与连字符，例如 `my-new-story.md` → `/writings/my-new-story/`。
-
-### 5.1 添加一篇文字作品
-
-1. 在 `src/content/writings/` 新建 `<id>.md`。
-2. 把封面图放进 `public/covers/`（支持 `svg / png / jpg / jpeg / webp / avif`），在 frontmatter 里写 `/covers/文件名`。
-3. 复制下面的模板并修改：
+文字作品示例：
 
 ```markdown
 ---
 title: 作品标题
-description: 一两句简介，会出现在列表卡片、详情页导语和 SEO 描述里。
+description: 一两句简介。
 date: 2027-01-15
 category: 短篇 · 武侠
-cover: /covers/my-new-story.svg
-coverAlt: 封面的文字描述（可选，建议填写）
+cover: /covers/my-story.svg
 status: 创作中
 featured: false
 tags:
   - 武侠
-  - 短篇
-notice: 这篇作品仍在创作中，下面是创作说明，不是完整正文。（可选）
 ---
 
-## 创作说明
-
-正文从这里开始，使用普通 Markdown 书写。
-
-## 试笔片段
-
-> 引用会以朱砂竖线样式显示。
-
-- 列表项会带朱砂圆点
-- 支持 `##` / `###` 标题、加粗、链接、表格等常规 Markdown
+正文从这里开始。
 ```
 
-字段说明：
+游戏项目在通用字段之外还需要 `screenshots` 数组与 `links` 数组（可以为空），具体字段可参考 `src/content/games/` 现有文件与 `src/content.config.ts` 的校验规则。
 
-| 字段 | 必填 | 说明 |
-| --- | --- | --- |
-| `title` | 是 | 标题 |
-| `description` | 是 | 简介 / 摘要 |
-| `date` | 是 | 写成 `YYYY-MM-DD` 即可（YAML 会解析成日期，schema 已兼容） |
-| `category` | 是 | 分类，如 `短篇 · 武侠`、`互动小说`、`随笔` |
-| `cover` | 是 | 以 `/covers/...` 开头的 public 图片路径 |
-| `coverAlt` | 否 | 封面替代文本；不填则页面用「标题 + 封面」 |
-| `status` | 是 | 只能是：`构思中` / `创作中` / `开发中` / `已发布` |
-| `featured` | 是 | `true` 时进入首页「精选作品」（目前论文与游戏混排按日期倒序；首页精选只展示被标记的作品） |
-| `tags` | 是 | 字符串数组，可为空 `[]` |
-| `notice` | 否 | 显示在正文顶部的状态提示框（详见 `Notice.astro`） |
+## 理解世界与学习笔记
 
-> 写作中的作品建议如实使用「创作中」或「构思中」，并填写 `notice` 说明正文并非完稿。`《出鞘》` 目前只含创作说明与一句话示例片段，没有代写大段正文；可在 `src/content/writings/chuxiao.md` 直接替换为你的正式稿。
+「理解世界」使用独立的个人知识库目录（默认 `../1229理解世界`）作为写作源，网站只发布明确标记为公开的文章。
 
-### 5.2 添加一个新游戏
+### 文章位置与格式
 
-1. 在 `src/content/games/` 新建 `<id>.md`。
-2. 封面放到 `public/covers/`，截图放到 `public/images/<项目名>/`。
-3. 模板：
+可发布的文章放在知识库的四个目录中：
+
+- `02_学科知识/`
+- `03_专题研究/`
+- `04_现实观察/`
+- `05_判断与复盘/`
+
+文章示例：
 
 ```markdown
 ---
-title: 新游戏标题
-description: 一两句项目简介。
-date: 2027-02-01
-category: 独立游戏
-cover: /covers/new-game.svg
-coverAlt: 封面描述（可选）
-status: 开发中
-featured: false
+title: 文章标题
+category: 经济学
 tags:
-  - 独立游戏
-  - 策略
-notice: 游戏仍在开发中，目前没有可公开的试玩或下载版本。（可选）
-screenshots:
-  - src: /images/new-game/shot-01.png
-    alt: 实机截图的内容描述
-    caption: 沙盘界面与部队部署
-    concept: false
-links: []
+  - 激励机制
+summary: 一句话概述，会用于列表和搜索。
+updated: 2026-12-29
+publish: true
 ---
 
-## 玩法与特色
-
-- **特色一**：说明文字
-- **特色二**：说明文字
-
-## 开发状态
-
-如实写明当前进度与暂未公开的内容。
+这里开始写正文。
 ```
 
-字段说明：
+`publish` 缺省为 `false`。`00_项目管理`、`01_知识地图`、`06_参考资料`、`99_模板` 和 `attachments` 不会被同步到网站。
 
-| 字段 | 必填 | 说明 |
-| --- | --- | --- |
-| 通用字段 | 是 | 与文字作品相同：`title`、`description`、`date`、`category`、`cover`、`status`、`featured`、`tags`（另可选 `coverAlt`、`notice`） |
-| `screenshots` | 是 | 数组，可为 `[]`；每项含 `src`（`/images/...`）、`alt`、可选 `caption`、`concept`（布尔，默认 `false`）。`concept: true` 时详情页会在图注显示「概念示意 · 非实机画面」，并在区块说明中注明全部为概念图 |
-| `links` | 是 | 真实存在的试玩 / 下载 / 外部项目链接数组，可为 `[]`。每项：`label`（按钮文字）、`url`（必须是合法 URL）、`type`（`试玩` / `下载` / `外部项目`）。**没有真实链接就保持 `[]`**，详情页会显示「目前还没有可公开的试玩、下载或外部项目链接」，不会出现失效按钮 |
+### 同步流程
 
-补充：
-
-- `新作预留位`（`next-game.md`）是给未来作品准备的位置，当前 `screenshots: []`、`links: []`；它带有 `预留位` 标签，首页「此刻在案头」会自动过滤掉带此标签的条目。替换成真实项目时改标题、正文、配图与链接，并删掉这个标签即可。
-- 现在的两张「三国策略推演」图片是原创界面概念图（`concept: true`），不是实机截图；有真实截图后改 `src`、`alt`、`caption` 并把 `concept` 设为 `false`。
-
-### 5.3 添加一篇创作日志
-
-在 `src/content/journal/` 新建 `<id>.md`，例如 `2027-01-20-new-notes.md`：
-
-```markdown
----
-title: 新日志标题
-description: 一句话摘要，会显示在列表和页面导语。
-date: 2027-01-20
-category: 创作日志    # 可用：工作室手记 / 创作日志 / 开发手记 等任意文本
-tags:
-  - 标签一
-  - 标签二
-# cover: /covers/optional.svg   # 可选，日志默认不显示封面
----
-
-## 小节标题
-
-日志正文，Markdown 书写。
+```powershell
+npm run sync:learning
 ```
 
-日志不需要 `status` 与 `cover`；`cover` 可选、`featured` 与 `tags` 有默认值。所有日志按日期倒序，详情页底部自动列出最近两篇其他日志。
+脚本会：
 
-### 5.4 修改网站名称、简介与联系方式
+1. 读取外部知识库的四个文章目录；
+2. 只复制 Frontmatter 中 `publish: true` 的 Markdown 到 `src/content/learning/`；
+3. 把其他草稿排除在公开快照之外。
 
-统一改 `src/config.ts`：
+`npm run dev`、`npm run check`、`npm run build` 和 `npm run preview` 也会在开始前自动执行同步。如果电脑上没有外部知识库目录（例如 GitHub Actions 的云端构建），脚本会保留仓库里已提交的公开快照并正常继续，因此线上构建不依赖个人电脑上的文件。
 
-```ts
-export const site = {
-  name: '砚边工作室',        // 浏览器标题、页头/页脚、关于页
-  shortName: '砚边',
-  seal: '砚',               // 印章里的单字，建议只放一个汉字
-  englishName: 'YANBIAN STUDIO',
-  tagline: '在纸上推演，在规则里写人。',
-  description: '……',        // 首页/默认 SEO 描述
-  intro: '……',              // 首页开篇段落
-  established: '2026',
-  contact: {
-    email: '',              // 填上真实邮箱后，关于页自动出现 mailto 按钮
-    note: '联系渠道还在整理中，稍后会在这里补充。',
-  },
-  social: [],               // 例：{ label: 'GitHub', href: 'https://github.com/your-name' }
-  // …导航 nav 也可在此调整
-};
+**发布一篇新笔记：**
+
+1. 在知识库中把文章写到允许公开的目录，并确认内容可公开后设置 `publish: true`；
+2. 在主页目录运行 `npm run sync:learning`（或直接 `npm run build`）；
+3. 检查 `src/content/learning/` 中只包含可以公开的文章；
+4. `git add`、`git commit`、`git push origin main`，等待 GitHub Actions 完成部署。
+
+> 公开文章的 Markdown 会被提交到公开的 GitHub 仓库；请勿把未公开草稿、私人附件或隐私信息放入 `publish: true` 的文章中。公开文章如需配图，请先把确认可公开的图片放入 `public/learning-assets/` 并引用。文章间的 `.md` 相对链接目前不会自动改写为阅读页地址，发布后请检查链接。
+
+当前四类文章目录还没有 `publish: true` 的笔记，因此线上「理解世界」暂时显示空状态；按上述流程发布第一篇后会显示分类列表、搜索和文章页。
+
+## 发布
+
+仓库设置为 **Public** 后，推送到 `main` 会自动部署 GitHub Pages：
+
+- 工作流：`.github/workflows/deploy.yml`
+- 触发：`main` 分支 push 或手动运行 `workflow_dispatch`
+- Node：GitHub-hosted runner 上自动安装 Node 22（满足 Astro 的 ≥22.23.4 要求）
+- 构建：`npm ci` → `npm run build`（会先运行 `sync:learning`）
+- 发布：`actions/upload-pages-artifact` + `actions/deploy-pages`
+- 固定环境变量：`SITE_URL=https://mant0ugit.github.io`、`BASE_PATH=/creative_studio/`
+
+日常更新：
+
+```powershell
+npm run check
+npm run build
+git add .
+git commit -m "更新说明"
+git push origin main
 ```
 
-- 名称、标语也硬编码在首页主标题与部分文案中（例如 `index.astro` 的 H1 与 about 文案），如需整体改名请一同全局搜索替换。
-- 改主题色、字体栈、间距刻度：改 `src/styles/global.css` 的 `:root` 变量即可，全站会一起生效。
-- 修改 `public/og-cover.png` 可在品牌变化后替换为新的 1200×630 分享图（当前由本项目的设计稿导出，是一张静态图片）。
+仓库需保持 Public 并使用 GitHub Actions 作为 Pages 来源。若以后需要部署到其他平台的根路径，可在构建时覆盖 `BASE_PATH=/` 与 `SITE_URL=https://你的域名`。
 
----
+## 验证
 
-## 6. 发布：GitHub Pages 自动部署
-
-项目已发布到 GitHub Pages：
-
-- **公开仓库**：<https://github.com/Mant0uGit/creative_studio>
-- **线上地址**：<https://mant0ugit.github.io/creative_studio/>
-- **部署方式**：每次向 `main` 分支 push，GitHub Actions 自动构建并发布。
-- **子路径**：`astro.config.mjs` 默认 `site = https://mant0ugit.github.io`、`base = /creative_studio/`；站内链接和资源统一通过 `src/lib/url.ts` 的 `withBase()` 加上前缀。
-
-### 6.1 工作流配置
-
-| 项目 | 值 / 位置 |
-| --- | --- |
-| 工作流 | `.github/workflows/deploy.yml` |
-| 触发 | `main` 分支 push，或 Actions 页面手动 Run workflow |
-| 运行时 | GitHub-hosted `ubuntu-latest` + Node.js 22（满足 Astro 7.5.3 的 Node ≥ 22.23.4 要求） |
-| 安装命令 | `npm ci`（依据已提交的 `package-lock.json`） |
-| 构建命令 | `npm run build` |
-| 输出目录 | `dist/` |
-| 构建环境变量 | `SITE_URL=https://mant0ugit.github.io`、`BASE_PATH=/creative_studio/` |
-| 部署方式 | GitHub Actions 官方 Pages 产物上传与部署（`upload-pages-artifact` + `deploy-pages`） |
-| 所需权限 | 工作流已声明 `contents: read`、`pages: write`、`id-token: write` |
-
-### 6.2 仓库与 GitHub Pages 设置
-
-1. 仓库 **Settings → General → Danger Zone** 中可见性必须是 **Public**。免费 GitHub 账户只能从公开仓库发布 Pages；把仓库改回 Private 会导致 Pages 不可用（除非账户有 GitHub Pro 等付费方案）。
-2. 仓库 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**（本项目已设置）。
-3. 不需要手动创建 `gh-pages` 分支，也不需要提交 `dist/` 构建产物；Actions 每次构建后自动上传并部署。
-4. 工作流首次运行完成后，在仓库 **Actions** 或 **Settings → Pages** 中可以看到部署地址。
-5. 仓库公开后，源码、提交历史和 `preview/` 截图对所有访问者可见；`node_modules/`、`dist/`、`.astro/`、`.dsh/`、`.env*` 仍被 `.gitignore` 排除，不会上传。
-
-### 6.3 日常更新流程
-
-1. 修改内容后先在本地检查：`npm run check`。
-2. 执行 `npm run build` 确认构建通过（产物中的链接应带 `/creative_studio/` 前缀）。
-3. 提交并推送：`git add .` → `git commit -m "更新说明"` → `git push origin main`。
-4. 等待 GitHub Actions 的 **Deploy to GitHub Pages** 运行完成，刷新 <https://mant0ugit.github.io/creative_studio/> 查看更新。
-
-### 6.4 本地预览与备用平台
-
-- 本地开发：`npm run dev`，访问 <http://localhost:4321/creative_studio/>。
-- 本地预览构建产物：`npm run preview`，地址同上。
-- 项目仍保留纯静态输出。若要部署回腾讯云 EdgeOne Makers（根路径或其他域名），在该平台构建环境里设置 `BASE_PATH=/` 与 `SITE_URL=https://你的正式域名` 即可；`edgeone.json` 仅作为备用配置保留。
-
----
-
-## 7. 已验证内容（本地第一版）
-
-- `npm run check`：**0 errors / 0 warnings / 0 hints**。
-- `npm run build`：**13 个页面全部生成**（详见第 2 节）。
-- 自动化浏览器验证（Chrome，桌面 1440×900、平板 768×1024、手机 390×844 三档，覆盖全部 13 个路由）：
-  - 0 个控制台错误、0 个未捕获异常、0 个请求失败；
-  - 图片全部加载成功（含懒加载 SVG 与 PNG）；每页恰好一个 `<h1>`，标题层级完整；
-  - 无横向滚动溢出；标题在关键断点逐行检查后无异常孤字折行；
-  - 12 个站内路径全部返回 HTTP 200，站内锚点（`#position`、`#now`、`#way`）全部存在；
-  - 主要文字 / 按钮 / 标签对比度检查通过 WCAG AA；
-  - 移动菜单可以打开并正确跳转到对应页面。
-- 桌面端 / 平板 / 移动端的界面截图保存在 `preview/` 目录（不参与站点构建与部署，仅作预览参考）。
-- GitHub Pages 适配后重新执行 `npm run check` 与 `npm run build` 均通过，13 个页面仍正常生成；站内链接、样式与图片均带 `/creative_studio/` 前缀。
-
-## 8. 下一轮值得完善的地方
-
-1. **替换占位内容**：给工作室起最终名字、补上真实邮箱 / 社交链接，并替换 `public/og-cover.png`；把《出鞘》的试笔扩成正式正文，把武侠项目的设定逐渐写实。
-2. **接入真实作品素材**：为《三国策略推演》替换实机截图与试玩/下载链接；为下一款游戏补上真实封面与开发记录。在此之前不要移除「概念示意」标记。
-3. **发布与域名**：当前使用 GitHub Pages 默认地址 <https://mant0ugit.github.io/creative_studio/>；后续若买域名，可在 GitHub Pages 绑定自定义域名，并同步调整 `SITE_URL` / `BASE_PATH` 与工作流配置。
-4. **内容增强**：可选加 RSS、`sitemap.xml`、文章标签归档页、作品上下篇导航（当前只有「其他作品」一条链接）与更细的阅读时长 / 目录（ToC）。
-5. **自动生成分享图**：现在 `og-cover.png` 是静态图，后续可写脚本在构建时按品牌配置生成；主要栏目可各配一张 1200×630 分享图。
-6. **真实用户测试**：当前验证为自动化检查；正式公开前建议用真实手机与微信内置浏览器快速走查一遍字体回退、长标题换行与点击手感。
+- `npm run check`：0 errors / 0 warnings / 0 hints。
+- `npm run build`：当前生成 10 个静态页面（首页、关于、文字列表 + 2 篇详情、游戏列表 + 2 个项目详情、理解世界、404）。
+- 无头浏览器检查：1440、768、390、360 宽度下所有主要页面无横向溢出，标题层级与移动导航正常；旧文案与旧品牌字样不再出现在构建产物中。
+- 已用临时公开笔记验证同步、构建与草稿隔离：`publish: false` 的文章不会进入同步目录或构建产物。

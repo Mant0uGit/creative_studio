@@ -4,8 +4,9 @@ import { z } from 'astro/zod';
 
 /**
  * Astro 内容层（Content Layer）配置。
- * 写作、游戏、日志三套 Markdown 分别存放在 src/content 下，
- * 每新增一个 .md 文件，就会自动生成列表卡片和详情页。
+ * 文字作品与游戏项目直接读取 src/content 下的 Markdown；
+ * 学习笔记由 scripts/sync-learning.mjs 从个人知识库同步，
+ * 只把带 `publish: true` 的文章复制到 src/content/learning，再参与站点构建。
  */
 
 const statusSchema = z.enum(['构思中', '创作中', '开发中', '已发布']);
@@ -78,18 +79,22 @@ const games = defineCollection({
   }),
 });
 
-const journal = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/journal' }),
-  schema: z.object({
-    title: z.string(),
-    description: z.string(),
-    date: dateSchema,
-    category: z.string(),
-    cover: assetPathSchema.optional(),
-    coverAlt: z.string().optional(),
-    featured: z.boolean().default(false),
-    tags: z.array(z.string()).default([]),
-  }),
+const learningSchema = z.object({
+  title: z.string(),
+  category: z.string(),
+  tags: z.array(z.string()).default([]),
+  summary: z.string(),
+  updated: dateSchema,
+  publish: z.boolean().default(false),
 });
 
-export const collections = { writings, games, journal };
+const learning = defineCollection({
+  loader: glob({
+    pattern: '**/*.md',
+    base: './src/content/learning',
+    generateId: ({ entry }) => entry.replace(/\.md$/, ''),
+  }),
+  schema: learningSchema,
+});
+
+export const collections = { writings, games, learning };

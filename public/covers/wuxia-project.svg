@@ -89,5 +89,5 @@
 
   <!-- 印章 -->
   <rect x="694" y="862" width="48" height="48" rx="2" fill="#a63a27"/>
-  <text x="718" y="893" text-anchor="middle" font-family="'Songti SC','STSong','SimSun',Georgia,serif" font-size="24" font-weight="700" fill="#e9e0d0">砚</text>
+  <text x="718" y="893" text-anchor="middle" font-family="'Songti SC','STSong','SimSun',Georgia,serif" font-size="24" font-weight="700" fill="#e9e0d0">馒</text>
 </svg>
