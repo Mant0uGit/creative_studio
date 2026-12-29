@@ -2,8 +2,8 @@ const ABSOLUTE_PATTERN = /^(?:[a-z][a-z0-9+.-]*:|\/\/)/i;
 
 /**
  * 为站内路径补上站点根路径。
- * 当前站点固定部署在域名根路径（astro.config.mjs 中 base: '/'），
- * 因此返回的是以 / 开头的标准根路径；保留这层封装便于统一维护链接地址。
+ * GitHub Pages 项目站点部署在 /creative_studio/ 下；若通过 BASE_PATH=/
+ * 部署到根路径，也能自动适配。站内链接与 public 资源地址都应经过这里。
  */
 export function withBase(path: string): string {
   if (!path || path.startsWith('#') || ABSOLUTE_PATTERN.test(path)) {

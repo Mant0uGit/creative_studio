@@ -4,8 +4,8 @@
 
 视觉概念是「**纸页与沙盘**」：宣纸底色、墨色文字、朱砂与黛青点缀；宋体负责标题与长文阅读，黑体负责界面。所有封面、图版与概念画面都是本项目原创的本地 SVG，不依赖外部图片、字体 CDN 或第三方脚本。
 
-> **当前阶段：本地可运行的第一版。** 尚未购买域名、未配置备案、未连接任何云托管、未执行 GitHub 推送或公网部署。
-> **发布策略：** 源码保存在 GitHub **Private（私有）** 仓库，不开启 GitHub Pages；公网托管目标为 **腾讯云 EdgeOne Pages（现控制台称 EdgeOne Makers）**，站点部署在域名根路径，并计划由 `main` 分支自动构建发布。
+> **当前状态：已发布上线。** 源码位于公开仓库 `Mant0uGit/creative_studio`，由 GitHub Actions 自动构建并部署到 GitHub Pages。
+> **访问地址：** <https://mant0ugit.github.io/creative_studio/>（每次向 `main` 推送都会自动更新）。
 > 工作室名称「砚边工作室」、封面、简介与联系方式都是可替换的占位内容。
 > 目前所有作品分别处于「构思中」「创作中」「开发中」，**没有已发布作品、没有试玩/下载链接、也没有奖项或玩家数量等未经提供的数据**。游戏详情页的图片均已明确标注为「概念示意 · 非实机画面」。
 
@@ -33,13 +33,14 @@
 
 ```bash
 npm install        # 安装依赖
-npm run dev        # 启动开发环境：http://localhost:4321/
+npm run dev        # 启动开发环境：http://localhost:4321/creative_studio/
 npm run build      # 构建静态站点到 dist/
-npm run preview    # 预览构建结果：http://localhost:4321/
+npm run preview    # 预览构建结果：http://localhost:4321/creative_studio/
 npm run check      # Astro + TypeScript 检查
 ```
 
 第一次打开若 4321 端口被占用，Astro 会自动换一个端口，以终端输出为准。
+GitHub Pages 项目站点部署在 `/creative_studio/` 子路径下，本地地址也带这个前缀；下文表格中的页面路径均相对站点根路径。
 
 ---
 
@@ -67,8 +68,9 @@ npm run check      # Astro + TypeScript 检查
 
 ```text
 .
-├─ astro.config.mjs           # Astro 配置（site / base / 静态输出）
-├─ edgeone.json               # EdgeOne Makers 构建配置（npm run build / dist / Node 24.11.0）
+├─ .github/workflows/deploy.yml # 推送到 main 后自动构建并部署到 GitHub Pages
+├─ astro.config.mjs           # Astro 配置（默认 site / base = /creative_studio/）
+├─ edgeone.json               # 备用 EdgeOne Makers 构建配置（需设置 BASE_PATH=/）
 ├─ package.json               # 仅 astro + TypeScript + @astrojs/check，无 UI 框架
 ├─ tsconfig.json
 ├─ .gitignore                 # 忽略 node_modules、dist、.astro、.env*、.dsh 等
@@ -105,7 +107,7 @@ npm run check      # Astro + TypeScript 检查
 - 采用 **Astro 7.5.3** 当前推荐的 **Content Layer**：`src/content.config.ts` + `glob()` loader + `astro/zod` 定义 schema；不使用已过时的 `src/content/config.ts` 与旧版内容 API。
 - 运行时依赖只有 `astro`；`typescript` 与 `@astrojs/check` 仅用于开发检查。没有 React/Vue、Tailwind、客户端路由或多余框架，页面不发送 JavaScript 包（移动导航用原生 `<details>` 实现）。
 - `package-lock.json` 已提交，锁定可复现的依赖版本。
-- `.dsh/` 只保留在本机、被 `.gitignore` 忽略，不会提交到仓库；`node_modules/`、`dist/`、`.astro/` 与 `.env*` 同样不会提交。原 GitHub Pages 工作流与 `public/.nojekyll` 已移除。
+- `.dsh/` 只保留在本机、被 `.gitignore` 忽略，不会提交到仓库；`node_modules/`、`dist/`、`.astro/` 与 `.env*` 同样不会提交。
 
 ---
 
@@ -279,70 +281,49 @@ export const site = {
 
 ---
 
-## 6. 发布策略：GitHub Private 仓库 + 腾讯云 EdgeOne Pages
+## 6. 发布：GitHub Pages 自动部署
 
-本项目采用**私有源码仓库 + 静态站点托管**分离的策略：
+项目已发布到 GitHub Pages：
 
-- **GitHub 私有仓库**：只负责保存源码、Markdown 内容与版本历史。仓库必须保持 **Private**，不要开启 GitHub Pages。
-- **腾讯云 EdgeOne Pages（当前控制台名称为 EdgeOne Makers）**：通过 GitHub 授权读取私有仓库，在自己的构建环境中执行 `npm install` 与 `npm run build`，并把 `dist/` 作为静态站点发布到公网。
-- **根路径部署**：`astro.config.mjs` 固定 `base: '/'`，站内链接和资源全部使用 `/...` 根路径，不再读取或依赖 GitHub Pages 的 `BASE_PATH`。
+- **公开仓库**：<https://github.com/Mant0uGit/creative_studio>
+- **线上地址**：<https://mant0ugit.github.io/creative_studio/>
+- **部署方式**：每次向 `main` 分支 push，GitHub Actions 自动构建并发布。
+- **子路径**：`astro.config.mjs` 默认 `site = https://mant0ugit.github.io`、`base = /creative_studio/`；站内链接和资源统一通过 `src/lib/url.ts` 的 `withBase()` 加上前缀。
 
-### 6.1 仓库已具备的发布配置
+### 6.1 工作流配置
 
 | 项目 | 值 / 位置 |
 | --- | --- |
-| 安装命令 | `npm install`（根据 `package-lock.json` 安装） |
-| 构建命令 | `npm run build`（即 `astro build`） |
-| 输出目录 | `dist` |
-| 构建 Node | `24.11.0`（Astro 7.5.3 要求 Node ≥ 22.23.4；EdgeOne Makers 预装版本中必须选 24.x） |
-| 平台覆盖配置 | `edgeone.json` 已写入 `installCommand`、`buildCommand`、`outputDirectory`、`nodeVersion`，优先级高于控制台 |
-| 站点地址 | 可选环境变量 `SITE_URL`，仅影响 canonical 与 Open Graph 绝对地址；默认占位域名 |
-| 根路径 | `base: '/'`，不读取 `BASE_PATH` |
+| 工作流 | `.github/workflows/deploy.yml` |
+| 触发 | `main` 分支 push，或 Actions 页面手动 Run workflow |
+| 运行时 | GitHub-hosted `ubuntu-latest` + Node.js 22（满足 Astro 7.5.3 的 Node ≥ 22.23.4 要求） |
+| 安装命令 | `npm ci`（依据已提交的 `package-lock.json`） |
+| 构建命令 | `npm run build` |
+| 输出目录 | `dist/` |
+| 构建环境变量 | `SITE_URL=https://mant0ugit.github.io`、`BASE_PATH=/creative_studio/` |
+| 部署方式 | GitHub Actions 官方 Pages 产物上传与部署（`upload-pages-artifact` + `deploy-pages`） |
+| 所需权限 | 工作流已声明 `contents: read`、`pages: write`、`id-token: write` |
 
-`edgeone.json` 使用 EdgeOne Makers 官方字段（`buildCommand` / `outputDirectory` / `nodeVersion` / `installCommand`）。即使控制台已自动识别 Astro，也建议核对构建配置与 Node 版本。
+### 6.2 仓库与 GitHub Pages 设置
 
-### 6.2 创建 GitHub Private 仓库并关联本地项目
+1. 仓库 **Settings → General → Danger Zone** 中可见性必须是 **Public**。免费 GitHub 账户只能从公开仓库发布 Pages；把仓库改回 Private 会导致 Pages 不可用（除非账户有 GitHub Pro 等付费方案）。
+2. 仓库 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**（本项目已设置）。
+3. 不需要手动创建 `gh-pages` 分支，也不需要提交 `dist/` 构建产物；Actions 每次构建后自动上传并部署。
+4. 工作流首次运行完成后，在仓库 **Actions** 或 **Settings → Pages** 中可以看到部署地址。
+5. 仓库公开后，源码、提交历史和 `preview/` 截图对所有访问者可见；`node_modules/`、`dist/`、`.astro/`、`.dsh/`、`.env*` 仍被 `.gitignore` 排除，不会上传。
 
-本项目已在本地完成 `git init` 与首次提交，当前**没有配置远程仓库**。创建私有仓库时：
+### 6.3 日常更新流程
 
-1. 登录 GitHub，点击 **New repository**。
-2. 填写仓库名（例如 `yanbian-studio`），可见性选择 **Private**。
-3. **不要**勾选 “Add a README file / .gitignore / license”，避免与本地首次提交冲突。
-4. 创建后在仓库页面确认 **Private** 标识；不要进入 Settings → Pages 开启任何 Pages 部署。
+1. 修改内容后先在本地检查：`npm run check`。
+2. 执行 `npm run build` 确认构建通过（产物中的链接应带 `/creative_studio/` 前缀）。
+3. 提交并推送：`git add .` → `git commit -m "更新说明"` → `git push origin main`。
+4. 等待 GitHub Actions 的 **Deploy to GitHub Pages** 运行完成，刷新 <https://mant0ugit.github.io/creative_studio/> 查看更新。
 
-然后在项目目录关联远程并推送（以下命令本轮**没有执行**）：
+### 6.4 本地预览与备用平台
 
-```powershell
-cd "<项目目录>"
-git remote add origin https://github.com/<你的用户名>/<仓库名>.git
-git branch -M main
-git push -u origin main
-```
-
-若使用 SSH，把远程地址换成 `git@github.com:<你的用户名>/<仓库名>.git`。推送后仓库应只有源码与文档；`node_modules/`、`dist/`、`.astro/`、`.env*`、`.dsh/` 均不应出现在 GitHub 仓库中。
-
-### 6.3 将 Private 仓库授权给 EdgeOne Pages
-
-1. 登录腾讯云控制台，进入 **边缘安全加速平台 EO → Makers**（即原 EdgeOne Pages；国际站对应 EdgeOne Makers）。
-2. 选择 **创建项目 → 导入 Git 仓库**。
-3. 在 Git 提供商处点击 **GitHub**，按页面提示完成 GitHub 授权：点击 **Authorize EO Makers**，在 GitHub 的授权页面安装 EdgeOne 的 GitHub App。
-4. 授权范围选择 **Only select repositories**，只勾选这个 **Private** 仓库（如仓库属于 GitHub 组织，需要组织管理员批准安装）；点击 **Install**。
-5. 回到 EdgeOne 控制台，在仓库列表中应能选到该私有仓库。若看不到，重新编辑 GitHub App 安装权限，确认目标仓库已被勾选。
-6. 选择仓库后进入构建配置：Framework 选 **Astro**（平台也会自动识别），根目录 `./`、安装命令 `npm install`、构建命令 `npm run build`、输出目录 `./dist`、Node.js 版本 `24.11.0`，确认后点击开始部署。
-
-> 私有仓库的访问由 EdgeOne 的 GitHub App 授权完成；不要把 GitHub Token 写进仓库或 `edgeone.json`。后续若在 GitHub 撤销该 App 的仓库权限，EdgeOne 将无法拉取代码并触发自动部署。
-
-### 6.4 启用自动部署（Git 推送即发布）
-
-1. 首次部署成功后，进入项目 **项目设置 → 环境管理**。
-2. 确认 **生产** 环境关联分支为 `main`（或你实际推送的生产分支），并确保 **自动部署** 处于开启状态。`main` 分支每次新的提交推送后，EdgeOne Makers 会自动拉取最新提交、重新执行构建并更新线上生产部署。其它分支默认进入预览环境（可按需关闭预览环境的自动部署）。
-3. 在 **项目设置 → 环境变量** 中（可选）：等绑定正式域名后，为生产环境添加 `SITE_URL=https://你的正式域名`，保存后重新部署一次以刷新 canonical 与 og:url。未设置时 canonical 使用占位地址，不影响页面访问。
-4. 首次部署后先检查预览 / 生产域名：首页、`/_astro/` 样式资源、`/writings/`、`/games/`、`/journal/`、`/about/`、封面 SVG 与 `/404.html` 是否都从根路径加载；确认无误后再绑定自定义域名。
-5. 后续发布流程：本地修改 → `npm run check && npm run build` 自检 → `git add` / `git commit` → `git push origin main` → 等待 EdgeOne Makers 自动部署完成。
-
-> 本项目不需要 GitHub Actions 工作流，原 GitHub Pages 工作流与 `public/.nojekyll` 已移除。GitHub Pages **不启用**；GitHub 仅作为私有代码托管。
-> 功能名称以控制台当前显示为准；官方文档：[导入 Git 仓库](https://pages.edgeone.ai/zh/document/importing-a-git-repository)、[快速部署网站](https://cloud.tencent.com/document/product/1552/119338)、[构建指南](https://cloud.tencent.com/document/product/1552/127392)、[edgeone.json](https://cloud.tencent.com/document/product/1552/127389)。
-> 本轮仅完成本地配置与检查，未推送仓库、未在 EdgeOne 创建项目，也未执行远端构建。
+- 本地开发：`npm run dev`，访问 <http://localhost:4321/creative_studio/>。
+- 本地预览构建产物：`npm run preview`，地址同上。
+- 项目仍保留纯静态输出。若要部署回腾讯云 EdgeOne Makers（根路径或其他域名），在该平台构建环境里设置 `BASE_PATH=/` 与 `SITE_URL=https://你的正式域名` 即可；`edgeone.json` 仅作为备用配置保留。
 
 ---
 
@@ -358,13 +339,13 @@ git push -u origin main
   - 主要文字 / 按钮 / 标签对比度检查通过 WCAG AA；
   - 移动菜单可以打开并正确跳转到对应页面。
 - 桌面端 / 平板 / 移动端的界面截图保存在 `preview/` 目录（不参与站点构建与部署，仅作预览参考）。
-- 发布配置调整后重新执行 `npm run check` 与 `npm run build` 均通过，13 个页面仍正常生成；即使环境中残留 `BASE_PATH=/studio-demo`，构建产物仍只使用 `/_astro/` 与 `/writings/` 等根路径，说明站点不依赖 GitHub Pages 子路径；`edgeone.json` 已通过 JSON 解析校验。远端 EdgeOne 构建未在本轮执行（未推送、未部署）。
+- GitHub Pages 适配后重新执行 `npm run check` 与 `npm run build` 均通过，13 个页面仍正常生成；站内链接、样式与图片均带 `/creative_studio/` 前缀。
 
 ## 8. 下一轮值得完善的地方
 
 1. **替换占位内容**：给工作室起最终名字、补上真实邮箱 / 社交链接，并替换 `public/og-cover.png`；把《出鞘》的试笔扩成正式正文，把武侠项目的设定逐渐写实。
 2. **接入真实作品素材**：为《三国策略推演》替换实机截图与试玩/下载链接；为下一款游戏补上真实封面与开发记录。在此之前不要移除「概念示意」标记。
-3. **发布与域名**：推送到 GitHub Private 仓库后，在 EdgeOne Makers 中导入并授权，确认 `main` 生产分支自动部署；后续若买域名，在 EdgeOne 绑定自定义域名与 HTTPS，并设置 `SITE_URL` 后重新部署。
+3. **发布与域名**：当前使用 GitHub Pages 默认地址 <https://mant0ugit.github.io/creative_studio/>；后续若买域名，可在 GitHub Pages 绑定自定义域名，并同步调整 `SITE_URL` / `BASE_PATH` 与工作流配置。
 4. **内容增强**：可选加 RSS、`sitemap.xml`、文章标签归档页、作品上下篇导航（当前只有「其他作品」一条链接）与更细的阅读时长 / 目录（ToC）。
 5. **自动生成分享图**：现在 `og-cover.png` 是静态图，后续可写脚本在构建时按品牌配置生成；主要栏目可各配一张 1200×630 分享图。
 6. **真实用户测试**：当前验证为自动化检查；正式公开前建议用真实手机与微信内置浏览器快速走查一遍字体回退、长标题换行与点击手感。

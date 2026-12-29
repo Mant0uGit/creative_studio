@@ -1,19 +1,24 @@
 import { defineConfig } from 'astro/config';
 
 /**
- * 全局部署配置（腾讯云 EdgeOne Pages / EdgeOne Makers）
+ * 部署配置
  * ------------------------------------------------------------
- * 站点固定部署在域名根路径，不依赖 GitHub Pages 的 BASE_PATH 子路径。
+ * 默认发布到 GitHub Pages 项目站点：
+ *   https://mant0ugit.github.io/creative_studio/
+ * 因此 base 使用仓库名 /creative_studio/，站内链接和资源统一通过 src/lib/url.ts
+ * 中的 withBase() 生成。
  *
- * SITE_URL 只用于生成 canonical 与 Open Graph 的绝对地址；
- * 可在 EdgeOne 项目环境变量里设为正式域名，本地不设置时使用占位域名，
- * 不影响 npm run build、根路径访问或静态资源加载。
+ * 如需部署到根路径（例如腾讯云 EdgeOne Makers），在构建环境设置：
+ *   BASE_PATH=/
+ *   SITE_URL=https://你的域名
+ * 本地需要指向其他仓库时，也可以用 BASE_PATH / SITE_URL 覆盖。
  */
-const site = process.env.SITE_URL || 'https://your-domain.example';
+const site = process.env.SITE_URL || 'https://mant0ugit.github.io';
+const base = process.env.BASE_PATH || '/creative_studio/';
 
 export default defineConfig({
   site,
-  base: '/',
+  base,
   trailingSlash: 'always',
   compressHTML: true,
   build: {
