@@ -20,6 +20,8 @@ const sourceRoot = path.resolve(
   process.env.LEARNING_SOURCE || '../1229理解世界',
 );
 const targetRoot = path.join(projectRoot, 'src', 'content', 'learning');
+const draftRoot = path.join(projectRoot, '.astro', 'learning-drafts');
+const includeDrafts = process.argv.includes('--include-drafts');
 const noteFolders = ['02_学科知识', '03_专题研究', '04_现实观察', '05_判断与复盘'];
 const publishPattern = /^publish:\s*(?:true|"true"|'true')\s*(?:#.*)?$/m;
 
@@ -60,8 +62,9 @@ if (!(await isDirectory(sourceRoot))) {
   process.exit(0);
 }
 
-// 每次重新生成快照，避免已取消发布或删除的文章残留在站点里。
+// 每次重建公开快照，避免撤回发布的文章残留；草稿单独放在被 Git 忽略的 .astro。
 await rm(targetRoot, { recursive: true, force: true });
+await rm(draftRoot, { recursive: true, force: true });
 await mkdir(targetRoot, { recursive: true });
 
 let copied = 0;
@@ -69,18 +72,19 @@ for (const folder of noteFolders) {
   await mkdir(path.join(targetRoot, folder), { recursive: true });
   for (const file of await collectMarkdown(path.join(sourceRoot, folder))) {
     const markdown = await readFile(file, 'utf8');
-    if (!isPublished(markdown)) continue;
+    const published = isPublished(markdown);
+    if (!published && !includeDrafts) continue;
 
     const relativePath = path.relative(sourceRoot, file);
-    const destination = path.join(targetRoot, relativePath);
+    const destination = path.join(published ? targetRoot : draftRoot, relativePath);
     await mkdir(path.dirname(destination), { recursive: true });
     await cp(file, destination);
-    copied += 1;
+    if (published) copied += 1;
   }
 }
 
 // 让空目录也能被 Git 保留，方便首次克隆后直接构建。
 await writeFile(path.join(targetRoot, '.gitkeep'), '');
 console.log(
-  `[learning] 已同步 ${copied} 篇公开笔记：${sourceRoot} -> src/content/learning`,
+  `[learning] 已同步 ${copied} 篇公开文章${includeDrafts ? '；未发布草稿放入 Git 忽略的 .astro/learning-drafts' : ''}。`,
 );

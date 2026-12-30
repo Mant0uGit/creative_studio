@@ -1,0 +1,26 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getLearningEntries, learningHref } from '../../lib/learning';
+import { withBase } from '../../lib/url';
+const entries = await getLearningEntries();
+const guide = entries.find((entry) => entry.data.kind === 'course' && entry.data.course === '经济学');
+const lessons = entries.filter((entry) => entry.data.kind === 'lesson' && entry.data.course === '经济学').sort((a, b) => (a.data.sequence ?? 999) - (b.data.sequence ?? 999));
+const GuideContent = guide ? (await render(guide)).Content : undefined;
+const nextLesson = lessons[0];
+---
+<BaseLayout title="经济学课程" description="从经济学问题意识出发，循序理解选择、市场、宏观经济、金融与公共政策。">
+  <div class="course-page">
+    <nav class="course-crumb" aria-label="面包屑"><a href={withBase('/')}>首页</a><span>/</span><a href={withBase('/learning/')}>理解世界</a><span>/</span><span aria-current="page">经济学课程</span></nav>
+    <header class="course-hero"><p class="learning-kicker">A GUIDED COURSE · ECONOMICS</p><h1>从选择开始，<br/>理解经济如何运转。</h1><p>一条面向零基础读者的循序课程。AI 负责研究和编写完整教学文章；你可以按自己的节奏阅读、提问，再用经济学工具重新观察现实。</p><div class="course-stats"><span><strong>8</strong> 个学习阶段</span><span><strong>{lessons.length}</strong> 篇现有文章</span><span>一次一篇，按反馈继续</span></div></header>
+    {GuideContent ? <section class="course-outline"><div class="course-outline-heading"><div><p class="learning-kicker">CURRICULUM</p><h2>课程目标与章节顺序</h2></div><span>路线完整规划 · 正文逐篇建设</span></div><article class="course-guide-prose"><GuideContent /></article></section> : <section class="course-outline"><h2>课程导览整理中</h2><p>课程目标和章节顺序会在整理完成后显示。</p></section>}
+    <section class="course-next"><div><p class="learning-kicker">RECOMMENDED NEXT</p><h2>{nextLesson ? '从当前可读课程开始' : '下一篇课程正在规划中'}</h2><p>{nextLesson ? '课程按先修关系排列。阅读完后可以提出问题或反馈；后续文章不会自动生成。' : '完成本课后，AI 将停下来等待你的阅读反馈。只有你明确要求「继续下一篇」，才会开始后续文章。'}</p></div>
+      {nextLesson ? <a class="course-lesson-card" href={learningHref(nextLesson.id)}><span><small>第 {nextLesson.data.sequence ?? 1} 篇 · {nextLesson.data.category}</small><strong>{nextLesson.data.title}</strong><em>{nextLesson.data.summary}</em></span><b aria-hidden="true">↗</b></a> : <div class="course-empty">课程文章尚未进入当前版本。</div>}
+    </section>
+    <nav class="course-bottom-nav"><a href={withBase('/learning/')}>← 返回理解世界</a>{nextLesson && <a href={learningHref(nextLesson.id)}>开始阅读第一篇 →</a>}</nav>
+  </div>
+</BaseLayout>
+<style>
+.course-page{max-width:1120px;margin:0 auto;padding:34px var(--gutter) 110px}.course-crumb{display:flex;gap:9px;color:var(--muted);font-size:.72rem}.course-hero{padding:clamp(58px,9vw,112px) 0 52px;border-bottom:1px solid var(--line)}.course-hero h1{margin:0;font:600 clamp(2.8rem,7vw,5.6rem)/1.28 var(--font-serif);letter-spacing:.025em}.course-hero>p:not(.learning-kicker){max-width:690px;margin:22px 0 0;color:var(--ink-soft);font:1.08rem/1.95 var(--font-serif)}.course-stats{display:flex;flex-wrap:wrap;gap:12px 34px;margin-top:32px;color:var(--muted);font-size:.8rem}.course-stats strong{margin-right:5px;color:var(--cinnabar-deep);font:500 1.2rem var(--font-serif)}.course-outline{padding:54px 0 40px;border-bottom:1px solid var(--line)}.course-outline-heading{display:flex;justify-content:space-between;align-items:end;gap:22px}.course-outline-heading h2,.course-next h2{margin:0;font:500 clamp(1.55rem,3vw,2.05rem)/1.4 var(--font-serif)}.course-outline-heading>span{color:var(--muted);font-size:.75rem}.course-guide-prose{max-width:850px;margin-top:30px;color:var(--ink-soft);font:1rem/1.95 var(--font-serif)}.course-guide-prose :global(h2){margin:2.5em 0 .7em;color:var(--ink);font-size:1.4rem}.course-guide-prose :global(h3){margin:1.8em 0 .6em;color:var(--ink);font-size:1.12rem}.course-guide-prose :global(p){margin:1em 0}.course-guide-prose :global(ol),.course-guide-prose :global(ul){padding-left:1.5em}.course-guide-prose :global(li+li){margin-top:.7em}.course-guide-prose :global(a){color:var(--cinnabar-deep);text-decoration:underline;text-underline-offset:.2em}.course-next{display:grid;grid-template-columns:minmax(0,.8fr) minmax(280px,1.2fr);gap:36px;align-items:center;padding:52px 0;border-bottom:1px solid var(--line)}.course-next>div:first-child>p:last-child{max-width:450px;color:var(--muted);font-size:.88rem;line-height:1.8}.course-lesson-card{display:flex;justify-content:space-between;gap:18px;align-items:center;padding:24px 0;border-top:1px solid var(--line-strong);border-bottom:1px solid var(--line-strong)}.course-lesson-card>span{display:grid;gap:9px}.course-lesson-card small{color:var(--muted);font-size:.72rem}.course-lesson-card strong{font:500 1.25rem/1.5 var(--font-serif)}.course-lesson-card em{color:var(--muted);font-size:.82rem;font-style:normal;line-height:1.7}.course-lesson-card>b{color:var(--cinnabar);font-size:1.2rem}.course-empty{padding:22px 0;color:var(--muted);border-block:1px solid var(--line)}.course-bottom-nav{display:flex;justify-content:space-between;gap:15px;padding-top:24px;font-size:.82rem}.course-bottom-nav a:last-child{color:var(--cinnabar-deep)}
+@media(max-width:680px){.course-page{padding-top:24px}.course-hero{padding-top:48px}.course-outline-heading{align-items:start;flex-direction:column;gap:7px}.course-next{grid-template-columns:1fr;gap:15px}.course-bottom-nav{font-size:.76rem}}
+</style>

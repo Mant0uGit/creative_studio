@@ -8,11 +8,11 @@ import { getCollection } from 'astro:content';
 import { site } from '../config';
 import { withBase } from '../lib/url';
 import { byDateDesc } from '../lib/format';
-import { getLearningEntries } from '../lib/learning';
+import { getLearningEntries, learningLessons } from '../lib/learning';
 
 const writings = (await getCollection('writings')).sort(byDateDesc);
 const games = (await getCollection('games')).sort(byDateDesc);
-const learningEntries = await getLearningEntries();
+const learningEntries = learningLessons(await getLearningEntries());
 
 const allWorks = [
   ...writings.map((entry) => ({ kind: 'writing' as const, entry })),
@@ -136,7 +136,7 @@ const workHref = (kind: 'writing' | 'game', id: string) =>
       <div class="learning-home__copy">
         <p class="eyebrow">02 — Learning Notes</p>
         <h2 id="learning-title">理解世界</h2>
-        <p>我的个人学习与阅读笔记。按学科整理概念，也记录专题研究和现实观察。</p>
+        <p>我的个人学习与阅读栏目。课程和教学文章按学习顺序整理，也记录专题研究和现实观察。</p>
         <a class="btn" href={withBase('/learning/')}>
           进入理解世界
           <Icon name="arrow-right" />
@@ -165,8 +165,8 @@ const workHref = (kind: 'writing' | 'game', id: string) =>
         </ul>
         <p class="learning-home__meta">
           {learningEntries.length > 0
-            ? `当前已公开 ${learningEntries.length} 篇笔记`
-            : '笔记正在整理中，暂时没有公开内容'}
+            ? `当前已公开 ${learningEntries.length} 篇教学文章`
+            : '课程文章正在整理中，暂时没有公开内容'}
         </p>
       </div>
     </div>

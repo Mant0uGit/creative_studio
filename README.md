@@ -14,7 +14,7 @@
 | 首页 | `/creative_studio/` | 简介、近期项目、精选作品、理解世界入口、关于 |
 | 文字创作 | `/creative_studio/writings/` | 文字作品列表与详情 |
 | 游戏作品 | `/creative_studio/games/` | 游戏项目列表与详情 |
-| 理解世界 | `/creative_studio/learning/` | 个人学习与阅读笔记，支持搜索、分类、文章目录与上一篇/下一篇 |
+| 理解世界 | `/creative_studio/learning/` | AI 编写的个人课程教材库；经济学课程 `/creative_studio/learning/economics/` |
 | 关于 | `/creative_studio/about/` | 网站与个人介绍 |
 
 原「创作日志」栏目与首页「最近更新」板块已移除。
@@ -31,7 +31,7 @@ npm run dev       # http://localhost:4321/creative_studio/
 npm run check     # Astro + TypeScript 检查
 npm run build     # 构建到 dist/
 npm run preview   # 本地预览构建结果
-npm run sync:learning  # 手动同步公开的学习笔记（dev/build/check 前也会自动执行）
+npm run sync:learning  # 手动同步公开课程内容（dev/build/check 前也会自动执行）
 ```
 
 项目配置了 GitHub Pages 项目子路径，本地地址也带 `/creative_studio/`。
@@ -43,7 +43,7 @@ npm run sync:learning  # 手动同步公开的学习笔记（dev/build/check 前
 ├─ .github/workflows/deploy.yml  # 推送到 main 后自动构建并部署 GitHub Pages
 ├─ astro.config.mjs              # site / base / 静态输出
 ├─ package.json                  # Astro 7.5.3 + TypeScript；无 UI 框架
-├─ scripts/sync-learning.mjs     # 从外部知识库同步 publish: true 的笔记到仓库
+├─ scripts/sync-learning.mjs     # 公开文章进可提交快照；开发草稿进 .astro 忽略目录
 ├─ public/
 │  ├─ art/studio-plate.svg       # 首页图版《纸页与沙盘》
 │  ├─ covers/                    # 文字与游戏封面
@@ -56,10 +56,10 @@ npm run sync:learning  # 手动同步公开的学习笔记（dev/build/check 前
    ├─ content/
    │  ├─ writings/               # 文字作品 Markdown
    │  ├─ games/                  # 游戏项目 Markdown
-   │  └─ learning/               # 已公开学习笔记的构建快照（由同步脚本生成）
+   │  └─ learning/               # 已公开课程内容的构建快照（由同步脚本生成）
    ├─ components/                # Header、Footer、WorkFeature 等组件
    ├─ layouts/BaseLayout.astro   # 页面骨架与 SEO 元信息
-   ├─ lib/                       # 日期、状态、base 路径、学习笔记查询
+   ├─ lib/                       # 日期、状态、base 路径、学习内容查询
    ├─ pages/                     # 首页、文字、游戏、理解世界、关于、404
    └─ styles/global.css          # 全局设计令牌与样式
 ```
@@ -115,9 +115,9 @@ tags:
 
 游戏项目在通用字段之外还需要 `screenshots` 数组与 `links` 数组（可以为空），具体字段可参考 `src/content/games/` 现有文件与 `src/content.config.ts` 的校验规则。
 
-## 理解世界与学习笔记
+## 理解世界课程教材库
 
-「理解世界」使用独立的个人知识库目录（默认 `../1229理解世界`）作为写作源，网站只发布明确标记为公开的文章。
+「理解世界」是由 AI 持续编写完整课程文章、供读者阅读的个人教材库；知识库默认位于 `../1229理解世界`。课程导览与文章均以知识库 Markdown 为唯一正文来源。
 
 ### 文章位置与格式
 
@@ -136,9 +136,9 @@ title: 文章标题
 category: 经济学
 tags:
   - 激励机制
-summary: 一句话概述，会用于列表和搜索。
+summary: 一句话概述，会用于课程入口和全文搜索。
 updated: 2026-12-29
-publish: true
+publish: false
 ---
 
 这里开始写正文。
@@ -152,15 +152,15 @@ publish: true
 npm run sync:learning
 ```
 
-脚本会：
+脚本默认运行**生产安全模式**；开发时 `npm run dev` 与 `npm run check` 自动使用草稿模式。脚本会：
 
 1. 读取外部知识库的四个文章目录；
-2. 只复制 Frontmatter 中 `publish: true` 的 Markdown 到 `src/content/learning/`；
+2. 公开模式只复制 `publish: true` 的 Markdown 到 `src/content/learning/`；本地开发模式另将草稿复制到被 Git 忽略的 `.astro/learning-drafts/`；
 3. 把其他草稿排除在公开快照之外。
 
-`npm run dev`、`npm run check`、`npm run build` 和 `npm run preview` 也会在开始前自动执行同步。如果电脑上没有外部知识库目录（例如 GitHub Actions 的云端构建），脚本会保留仓库里已提交的公开快照并正常继续，因此线上构建不依赖个人电脑上的文件。
+`npm run dev` 和 `npm run check` 会同步本地草稿到 `.astro/learning-drafts/`（该目录被 Git 忽略）；`npm run build` 与 `npm run preview` 只同步已发布内容。如果电脑上没有外部知识库目录（例如 GitHub Actions 的云端构建），脚本会保留仓库里已提交的公开快照并正常继续，因此线上构建不依赖个人电脑上的文件。
 
-**发布一篇新笔记：**
+**发布一篇课程文章：**
 
 1. 在知识库中把文章写到允许公开的目录，并确认内容可公开后设置 `publish: true`；
 2. 在主页目录运行 `npm run sync:learning`（或直接 `npm run build`）；
@@ -169,7 +169,7 @@ npm run sync:learning
 
 > 公开文章的 Markdown 会被提交到公开的 GitHub 仓库；请勿把未公开草稿、私人附件或隐私信息放入 `publish: true` 的文章中。公开文章如需配图，请先把确认可公开的图片放入 `public/learning-assets/` 并引用。文章间的 `.md` 相对链接目前不会自动改写为阅读页地址，发布后请检查链接。
 
-当前四类文章目录还没有 `publish: true` 的笔记，因此线上「理解世界」暂时显示空状态；按上述流程发布第一篇后会显示分类列表、搜索和文章页。
+当前已公开：经济学课程导览和第一篇教学文章《经济学究竟研究什么？》。`npm run dev` 与 `npm run check` 会把未发布草稿同步到被 Git 忽略的 `.astro/learning-drafts/` 用于本地预览；`npm run build` 只把 `publish: true` 的内容放入公开快照。后续文章仍默认 `publish: false`，逐篇批准后再发布。
 
 ## 发布
 
@@ -197,6 +197,6 @@ git push origin main
 ## 验证
 
 - `npm run check`：0 errors / 0 warnings / 0 hints。
-- `npm run build`：当前生成 10 个静态页面（首页、关于、文字列表 + 2 篇详情、游戏列表 + 2 个项目详情、理解世界、404）。
+- `npm run build`：当前生成 12 个静态页面（首页、关于、文字列表 + 2 篇详情、游戏列表 + 2 个项目详情、理解世界、经济学课程、第一篇教学文章详情、404）。
 - 无头浏览器检查：1440、768、390、360 宽度下所有主要页面无横向溢出，标题层级与移动导航正常；旧文案与旧品牌字样不再出现在构建产物中。
-- 已用临时公开笔记验证同步、构建与草稿隔离：`publish: false` 的文章不会进入同步目录或构建产物。
+- 已发布经济学课程导览与《经济学究竟研究什么？》，并验证公开快照只包含这两份 `publish: true` 的内容；`publish: false` 的草稿不会进入公开快照或生产构建产物。

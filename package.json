@@ -6,14 +6,14 @@
   "description": "Mant0u的个人作品集：文字创作、游戏作品与学习笔记",
   "scripts": {
     "sync:learning": "node scripts/sync-learning.mjs",
-    "predev": "node scripts/sync-learning.mjs",
+    "predev": "node scripts/sync-learning.mjs --include-drafts",
     "dev": "astro dev",
     "start": "astro dev",
     "prebuild": "node scripts/sync-learning.mjs",
     "build": "astro build",
     "prepreview": "node scripts/sync-learning.mjs",
     "preview": "astro preview",
-    "precheck": "node scripts/sync-learning.mjs",
+    "precheck": "node scripts/sync-learning.mjs --include-drafts",
     "check": "astro check",
     "astro": "astro"
   },

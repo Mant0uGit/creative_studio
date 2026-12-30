@@ -9,7 +9,7 @@ export const site = {
   englishName: 'MANT0U PORTFOLIO',
   /** 可选的站点副标题；留空时页头、页脚与浏览器标题都不显示。 */
   tagline: '',
-  description: 'Mant0u的个人作品集，收录文字创作、游戏作品与个人学习笔记。',
+  description: 'Mant0u的个人作品集，收录文字创作、游戏作品与个人学习阅读内容。',
   intro: '这里收录我的文字创作、游戏作品与个人学习笔记。',
   established: '2026',
   nav: [

@@ -5,8 +5,8 @@ import { z } from 'astro/zod';
 /**
  * Astro 内容层（Content Layer）配置。
  * 文字作品与游戏项目直接读取 src/content 下的 Markdown；
- * 学习笔记由 scripts/sync-learning.mjs 从个人知识库同步，
- * 只把带 `publish: true` 的文章复制到 src/content/learning，再参与站点构建。
+ * AI 教材文章由 scripts/sync-learning.mjs 从个人知识库同步；
+ * 开发草稿放在 Git 忽略的 .astro 子目录，生产内容只读取已发布快照。
  */
 
 const statusSchema = z.enum(['构思中', '创作中', '开发中', '已发布']);
@@ -86,6 +86,9 @@ const learningSchema = z.object({
   summary: z.string(),
   updated: dateSchema,
   publish: z.boolean().default(false),
+  kind: z.enum(['lesson', 'course']).default('lesson'),
+  course: z.string().optional(),
+  sequence: z.number().int().positive().optional(),
 });
 
 const learning = defineCollection({
@@ -96,5 +99,13 @@ const learning = defineCollection({
   }),
   schema: learningSchema,
 });
+const learningDrafts = defineCollection({
+  loader: glob({
+    pattern: '**/*.md',
+    base: './.astro/learning-drafts',
+    generateId: ({ entry }) => entry.replace(/\.md$/, ''),
+  }),
+  schema: learningSchema,
+});
 
-export const collections = { writings, games, learning };
+export const collections = { writings, games, learning, learningDrafts };
